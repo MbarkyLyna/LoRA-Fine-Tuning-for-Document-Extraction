@@ -1,7 +1,6 @@
 """LoRA / QLoRA fine-tuning for JSON extraction (plain PyTorch loop; no Trainer/TRL dependency drift).
 
-Runs on a free Colab/Kaggle T4 (16 GB) with Qwen2.5-0.5B/1.5B-Instruct. NOT executed in the authoring
-sandbox (no GPU, no Hugging Face access) - see docs/LIMITATIONS.md. Everything is logged to
+Runs on a free Colab/Kaggle T4 (16 GB) with Qwen2.5-0.5B/1.5B-Instruct. Everything is logged to
 <out>/train_log.json (trainable params, loss curve, wall time, peak GPU memory) for the benchmark report.
 
     python -m docextract.llm.train_lora --data data --model Qwen/Qwen2.5-0.5B-Instruct --out runs/r16 --rank 16
@@ -22,10 +21,10 @@ TARGETS = {"attn": ["q_proj", "k_proj", "v_proj", "o_proj"],
            "all": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]}
 
 
-def encode(tok, doc, max_len):
-    prompt = tok.apply_chat_template(build_messages(doc["text"]), tokenize=False, add_generation_prompt=True)
+def encode(tok, doc, max_len, fields=None):
+    prompt = tok.apply_chat_template(build_messages(doc["text"], fields=fields), tokenize=False, add_generation_prompt=True)
     p_ids = tok(prompt, add_special_tokens=False)["input_ids"]
-    t_ids = tok(target_json(doc["gold"]) + tok.eos_token, add_special_tokens=False)["input_ids"]
+    t_ids = tok(target_json(doc["gold"], fields) + tok.eos_token, add_special_tokens=False)["input_ids"]
     ids = p_ids + t_ids
     if len(ids) > max_len:
         return None
@@ -47,6 +46,10 @@ def collate(batch, pad_id):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data")
+    ap.add_argument("--train-file", default="train.jsonl", help="file inside --data, e.g. sroie_train.jsonl, or a "
+                    "comma-separated list to mix datasets (e.g. train.jsonl,sroie_train.jsonl)")
+    ap.add_argument("--val-file", default="val.jsonl")
+    ap.add_argument("--fields", default=None, help="comma list for partial-label data, e.g. vendor,date,total (SROIE)")
     ap.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
     ap.add_argument("--out", required=True)
     ap.add_argument("--rank", type=int, default=16)
@@ -70,7 +73,8 @@ def main():
 
     random.seed(a.seed); torch.manual_seed(a.seed)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
-    use_bf16 = dev == "cuda" and torch.cuda.is_bf16_supported()
+    # NB: torch.cuda.is_bf16_supported() is True on a Colab T4 (emulated, ~10x slower); require real bf16 (sm_80+).
+    use_bf16 = dev == "cuda" and torch.cuda.get_device_capability()[0] >= 8
     dtype = torch.bfloat16 if use_bf16 else (torch.float16 if dev == "cuda" else torch.float32)
 
     tok = AutoTokenizer.from_pretrained(a.model)
@@ -92,17 +96,29 @@ def main():
     model = get_peft_model(model, cfg)
     if not a.qlora:
         model.to(dev)
+    for prm in model.parameters():  # fp16 adapters break GradScaler.unscale_ ("Attempting to unscale FP16 gradients")
+        if prm.requires_grad:
+            prm.data = prm.data.float()
     n_tr = sum(p.numel() for p in model.parameters() if p.requires_grad)
     n_all = sum(p.numel() for p in model.parameters())
     print(f"trainable params: {n_tr:,} / {n_all:,} ({100 * n_tr / n_all:.3f}%)")
 
-    train = [e for e in (encode(tok, d, a.max_len) for d in load(Path(a.data) / "train.jsonl")[: a.n_train]) if e]
-    val = [e for e in (encode(tok, d, a.max_len) for d in load(Path(a.data) / "val.jsonl")[:100]) if e]
+    fields = a.fields.split(",") if a.fields else None
+    train_docs = [d for f in a.train_file.split(",") for d in load(Path(a.data) / f)]
+    random.Random(a.seed).shuffle(train_docs)
+    sel = train_docs[: a.n_train]
+    train = [e for e in (encode(tok, d, a.max_len, fields) for d in sel) if e]
+    if len(train) < len(sel):
+        print(f"WARNING: {len(sel) - len(train)}/{len(sel)} training docs exceed --max-len {a.max_len} tokens and were dropped; "
+              "raise --max-len (real receipts are long)")
+    val = [e for e in (encode(tok, d, a.max_len, fields) for d in load(Path(a.data) / a.val_file)[:100]) if e]
+    if not train or not val:
+        raise SystemExit(f"empty train/val after length filter (max_len={a.max_len}); raise --max-len")
     steps_per_epoch = math.ceil(len(train) / (a.bs * a.grad_accum))
     total = int(steps_per_epoch * a.epochs)
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=a.lr, weight_decay=0.0)
     sched = get_cosine_schedule_with_warmup(opt, int(0.05 * total), total)
-    scaler = torch.cuda.amp.GradScaler(enabled=(dtype == torch.float16))
+    scaler = torch.amp.GradScaler("cuda", enabled=(dtype == torch.float16))
     if dev == "cuda":
         torch.cuda.reset_peak_memory_stats()
 
@@ -115,7 +131,7 @@ def main():
                     tot += model(input_ids=ids, attention_mask=att, labels=lab).loss.item(); n += 1
         model.train(); return tot / max(n, 1)
 
-    log = {"model": a.model, "rank": a.rank, "alpha": a.alpha or 2 * a.rank, "targets": a.targets, "qlora": a.qlora,
+    log = {"model": a.model, "rank": a.rank, "alpha": a.alpha or 2 * a.rank, "targets": a.targets, "qlora": a.qlora, "seed": a.seed, "train_file": a.train_file, "fields": fields,
            "trainable_params": n_tr, "total_params": n_all, "n_train": len(train), "loss": [], "val_loss": []}
     model.train(); t0 = time.time(); step = 0
     while step < total:

@@ -1,0 +1,290 @@
+{
+  "test_id_n02|crf|raw": {
+    "doc_em": 0.332,
+    "field_em": 0.9125714285714286,
+    "em_total": 0.902,
+    "money_ok": 0.806
+  },
+  "test_id_n02|crf|+repair (no prior)": {
+    "doc_em": 0.554,
+    "field_em": 0.9254285714285714,
+    "em_total": 0.948,
+    "money_ok": 0.926
+  },
+  "test_id_n02|crf|+repair (prior fit on train: 7 rates)": {
+    "doc_em": 0.556,
+    "field_em": 0.9299999999999999,
+    "em_total": 0.964,
+    "money_ok": 0.942
+  },
+  "test_id_n02|crf|+repair (rounding tol 0.03)": {
+    "doc_em": 0.55,
+    "field_em": 0.9245714285714285,
+    "em_total": 0.948,
+    "money_ok": 0.912
+  },
+  "test_id_n02|rules|raw": {
+    "doc_em": 0.096,
+    "field_em": 0.8511428571428571,
+    "em_total": 0.808,
+    "money_ok": 0.602
+  },
+  "test_id_n02|rules|+repair (no prior)": {
+    "doc_em": 0.168,
+    "field_em": 0.8671428571428572,
+    "em_total": 0.876,
+    "money_ok": 0.73
+  },
+  "test_id_n02|rules|+repair (prior fit on train: 7 rates)": {
+    "doc_em": 0.17,
+    "field_em": 0.8694285714285714,
+    "em_total": 0.884,
+    "money_ok": 0.738
+  },
+  "test_id_n02|rules|+repair (rounding tol 0.03)": {
+    "doc_em": 0.168,
+    "field_em": 0.8671428571428572,
+    "em_total": 0.876,
+    "money_ok": 0.728
+  },
+  "test_id_n02|rules-ext|raw": {
+    "doc_em": 0.138,
+    "field_em": 0.8511428571428571,
+    "em_total": 0.808,
+    "money_ok": 0.602
+  },
+  "test_id_n02|rules-ext|+repair (no prior)": {
+    "doc_em": 0.234,
+    "field_em": 0.8691428571428571,
+    "em_total": 0.88,
+    "money_ok": 0.752
+  },
+  "test_id_n02|rules-ext|+repair (prior fit on train: 7 rates)": {
+    "doc_em": 0.238,
+    "field_em": 0.873142857142857,
+    "em_total": 0.894,
+    "money_ok": 0.766
+  },
+  "test_id_n02|rules-ext|+repair (rounding tol 0.03)": {
+    "doc_em": 0.234,
+    "field_em": 0.8688571428571429,
+    "em_total": 0.88,
+    "money_ok": 0.746
+  },
+  "test_ood_rate_n02|crf|raw": {
+    "doc_em": 0.27666666666666667,
+    "field_em": 0.9000000000000001,
+    "em_total": 0.92,
+    "money_ok": 0.7766666666666666
+  },
+  "test_ood_rate_n02|crf|+repair (no prior)": {
+    "doc_em": 0.4266666666666667,
+    "field_em": 0.9095238095238096,
+    "em_total": 0.93,
+    "money_ok": 0.8833333333333333
+  },
+  "test_ood_rate_n02|crf|+repair (prior fit on train: 7 rates)": {
+    "doc_em": 0.4266666666666667,
+    "field_em": 0.9095238095238096,
+    "em_total": 0.93,
+    "money_ok": 0.8833333333333333
+  },
+  "test_ood_rate_n02|crf|+repair (rounding tol 0.03)": {
+    "doc_em": 0.4266666666666667,
+    "field_em": 0.9104761904761905,
+    "em_total": 0.9366666666666666,
+    "money_ok": 0.8833333333333333
+  },
+  "test_ood_rate_n02|rules|raw": {
+    "doc_em": 0.06333333333333334,
+    "field_em": 0.8252380952380953,
+    "em_total": 0.81,
+    "money_ok": 0.53
+  },
+  "test_ood_rate_n02|rules|+repair (no prior)": {
+    "doc_em": 0.13,
+    "field_em": 0.8390476190476192,
+    "em_total": 0.8433333333333334,
+    "money_ok": 0.6466666666666666
+  },
+  "test_ood_rate_n02|rules|+repair (prior fit on train: 7 rates)": {
+    "doc_em": 0.13,
+    "field_em": 0.8390476190476192,
+    "em_total": 0.8433333333333334,
+    "money_ok": 0.6466666666666666
+  },
+  "test_ood_rate_n02|rules|+repair (rounding tol 0.03)": {
+    "doc_em": 0.13,
+    "field_em": 0.8390476190476192,
+    "em_total": 0.8433333333333334,
+    "money_ok": 0.6466666666666666
+  },
+  "test_ood_rate_n02|rules-ext|raw": {
+    "doc_em": 0.09666666666666666,
+    "field_em": 0.8252380952380953,
+    "em_total": 0.81,
+    "money_ok": 0.53
+  },
+  "test_ood_rate_n02|rules-ext|+repair (no prior)": {
+    "doc_em": 0.18666666666666668,
+    "field_em": 0.839047619047619,
+    "em_total": 0.84,
+    "money_ok": 0.66
+  },
+  "test_ood_rate_n02|rules-ext|+repair (prior fit on train: 7 rates)": {
+    "doc_em": 0.18666666666666668,
+    "field_em": 0.839047619047619,
+    "em_total": 0.84,
+    "money_ok": 0.66
+  },
+  "test_ood_rate_n02|rules-ext|+repair (rounding tol 0.03)": {
+    "doc_em": 0.18666666666666668,
+    "field_em": 0.839047619047619,
+    "em_total": 0.84,
+    "money_ok": 0.66
+  },
+  "test_ood_rounding_n02|crf|raw": {
+    "doc_em": 0.32,
+    "field_em": 0.9,
+    "em_total": 0.92,
+    "money_ok": 0.7933333333333333
+  },
+  "test_ood_rounding_n02|crf|+repair (no prior)": {
+    "doc_em": 0.27666666666666667,
+    "field_em": 0.8533333333333335,
+    "em_total": 0.56,
+    "money_ok": 0.49666666666666665
+  },
+  "test_ood_rounding_n02|crf|+repair (prior fit on train: 7 rates)": {
+    "doc_em": 0.28,
+    "field_em": 0.8585714285714285,
+    "em_total": 0.5833333333333334,
+    "money_ok": 0.51
+  },
+  "test_ood_rounding_n02|crf|+repair (rounding tol 0.03)": {
+    "doc_em": 0.47,
+    "field_em": 0.9019047619047619,
+    "em_total": 0.91,
+    "money_ok": 0.8333333333333334
+  },
+  "test_ood_rounding_n02|rules|raw": {
+    "doc_em": 0.07666666666666666,
+    "field_em": 0.8266666666666668,
+    "em_total": 0.7666666666666667,
+    "money_ok": 0.52
+  },
+  "test_ood_rounding_n02|rules|+repair (no prior)": {
+    "doc_em": 0.06,
+    "field_em": 0.819047619047619,
+    "em_total": 0.68,
+    "money_ok": 0.48
+  },
+  "test_ood_rounding_n02|rules|+repair (prior fit on train: 7 rates)": {
+    "doc_em": 0.06,
+    "field_em": 0.8200000000000001,
+    "em_total": 0.6866666666666666,
+    "money_ok": 0.48
+  },
+  "test_ood_rounding_n02|rules|+repair (rounding tol 0.03)": {
+    "doc_em": 0.12666666666666668,
+    "field_em": 0.8352380952380952,
+    "em_total": 0.7933333333333333,
+    "money_ok": 0.5933333333333334
+  },
+  "test_ood_rounding_n02|rules-ext|raw": {
+    "doc_em": 0.11333333333333333,
+    "field_em": 0.8266666666666668,
+    "em_total": 0.7666666666666667,
+    "money_ok": 0.52
+  },
+  "test_ood_rounding_n02|rules-ext|+repair (no prior)": {
+    "doc_em": 0.11,
+    "field_em": 0.8152380952380953,
+    "em_total": 0.6433333333333333,
+    "money_ok": 0.4633333333333333
+  },
+  "test_ood_rounding_n02|rules-ext|+repair (prior fit on train: 7 rates)": {
+    "doc_em": 0.11,
+    "field_em": 0.8171428571428571,
+    "em_total": 0.6533333333333333,
+    "money_ok": 0.4666666666666667
+  },
+  "test_ood_rounding_n02|rules-ext|+repair (rounding tol 0.03)": {
+    "doc_em": 0.18666666666666668,
+    "field_em": 0.8366666666666667,
+    "em_total": 0.7933333333333333,
+    "money_ok": 0.61
+  },
+  "test_struct_n02|crf|raw": {
+    "doc_em": 0.10333333333333333,
+    "field_em": 0.8228571428571427,
+    "em_total": 0.8466666666666667,
+    "money_ok": 0.59
+  },
+  "test_struct_n02|crf|+repair (no prior)": {
+    "doc_em": 0.18,
+    "field_em": 0.8304761904761904,
+    "em_total": 0.8666666666666667,
+    "money_ok": 0.68
+  },
+  "test_struct_n02|crf|+repair (prior fit on train: 7 rates)": {
+    "doc_em": 0.19,
+    "field_em": 0.839047619047619,
+    "em_total": 0.8966666666666666,
+    "money_ok": 0.71
+  },
+  "test_struct_n02|crf|+repair (rounding tol 0.03)": {
+    "doc_em": 0.18,
+    "field_em": 0.8309523809523809,
+    "em_total": 0.87,
+    "money_ok": 0.68
+  },
+  "test_struct_n02|rules|raw": {
+    "doc_em": 0.023333333333333334,
+    "field_em": 0.7233333333333333,
+    "em_total": 0.6566666666666666,
+    "money_ok": 0.4066666666666667
+  },
+  "test_struct_n02|rules|+repair (no prior)": {
+    "doc_em": 0.05,
+    "field_em": 0.738095238095238,
+    "em_total": 0.7166666666666667,
+    "money_ok": 0.5233333333333333
+  },
+  "test_struct_n02|rules|+repair (prior fit on train: 7 rates)": {
+    "doc_em": 0.05,
+    "field_em": 0.739047619047619,
+    "em_total": 0.72,
+    "money_ok": 0.5266666666666666
+  },
+  "test_struct_n02|rules|+repair (rounding tol 0.03)": {
+    "doc_em": 0.05,
+    "field_em": 0.7376190476190477,
+    "em_total": 0.7166666666666667,
+    "money_ok": 0.52
+  },
+  "test_struct_n02|rules-ext|raw": {
+    "doc_em": 0.043333333333333335,
+    "field_em": 0.7219047619047618,
+    "em_total": 0.6566666666666666,
+    "money_ok": 0.4066666666666667
+  },
+  "test_struct_n02|rules-ext|+repair (no prior)": {
+    "doc_em": 0.09333333333333334,
+    "field_em": 0.7376190476190476,
+    "em_total": 0.7166666666666667,
+    "money_ok": 0.5366666666666666
+  },
+  "test_struct_n02|rules-ext|+repair (prior fit on train: 7 rates)": {
+    "doc_em": 0.09333333333333334,
+    "field_em": 0.7385714285714284,
+    "em_total": 0.72,
+    "money_ok": 0.54
+  },
+  "test_struct_n02|rules-ext|+repair (rounding tol 0.03)": {
+    "doc_em": 0.09333333333333334,
+    "field_em": 0.7376190476190476,
+    "em_total": 0.72,
+    "money_ok": 0.5333333333333333
+  }
+}

@@ -11,71 +11,159 @@ Every system is scored by the same code on the same files. 'repair' = arithmetic
 | crf | +repair | 100.0 [100.0-100.0] | 100.0 | 100.0 | 0.0 | 100.0 | - |
 | rules | raw | 62.8 [58.8-66.8] | 100.0 | 91.6 | 0.0 | 100.0 | 0.3 |
 | rules | +repair | 62.8 [58.8-66.8] | 100.0 | 91.6 | 0.0 | 100.0 | - |
-| rules-ext | raw | 62.8 [58.8-66.8] | 100.0 | 91.6 | 0.0 | 100.0 | 0.3 |
-| rules-ext | +repair | 62.8 [58.8-66.8] | 100.0 | 91.6 | 0.0 | 100.0 | - |
+| rules-ext | raw | 99.2 [98.2-100.0] | 100.0 | 99.9 | 0.0 | 100.0 | 0.4 |
+| rules-ext | +repair | 99.2 [98.2-100.0] | 100.0 | 99.9 | 0.0 | 100.0 | - |
 
 ## ID, 1% noise (n=500)
 
 | system | post-proc | doc EM [95% CI] | field EM (macro) | item F1 (strict) | hallucination | JSON valid | ms/doc |
 |---|---|---|---|---|---|---|---|
-| crf | raw | 54.0 [49.8-58.8] | 94.7 | 94.1 | 0.0 | 100.0 | 2.2 |
-| crf | +repair | 70.2 [66.6-74.2] | 95.6 | 98.8 | 0.0 | 100.0 | - |
+| crf | raw | 54.0 [49.8-58.8] | 94.7 | 94.1 | 0.0 | 100.0 | 2.4 |
+| crf | +repair | 69.2 [65.6-73.4] | 95.1 | 98.8 | 0.0 | 100.0 | - |
 | rules | raw | 25.4 [21.8-29.2] | 91.1 | 83.4 | 0.0 | 100.0 | 0.3 |
-| rules | +repair | 31.6 [27.6-35.4] | 92.1 | 84.8 | 0.0 | 100.0 | - |
-| rules-ext | raw | 25.4 [21.8-29.2] | 91.1 | 83.4 | 0.0 | 100.0 | 0.3 |
-| rules-ext | +repair | 31.6 [27.6-35.4] | 92.1 | 84.8 | 0.0 | 100.0 | - |
+| rules | +repair | 31.2 [27.2-35.0] | 92.0 | 84.8 | 0.0 | 100.0 | - |
+| rules-ext | raw | 38.4 [34.0-42.8] | 91.1 | 91.8 | 0.0 | 100.0 | 0.4 |
+| rules-ext | +repair | 47.6 [43.2-52.0] | 92.2 | 94.3 | 0.0 | 100.0 | - |
 
 ## ID, 2% noise (n=500)
 
 | system | post-proc | doc EM [95% CI] | field EM (macro) | item F1 (strict) | hallucination | JSON valid | ms/doc |
 |---|---|---|---|---|---|---|---|
-| crf | raw | 33.2 [29.2-37.4] | 91.3 | 88.3 | 0.0 | 100.0 | 2.3 |
-| crf | +repair | 55.6 [51.2-59.8] | 93.0 | 96.6 | 0.0 | 100.0 | - |
-| rules | raw | 9.6 [7.0-12.2] | 85.1 | 76.5 | 0.0 | 100.0 | 0.3 |
-| rules | +repair | 17.0 [13.6-20.2] | 86.9 | 78.9 | 0.0 | 100.0 | - |
-| rules-ext | raw | 9.6 [7.0-12.2] | 85.1 | 76.5 | 0.0 | 100.0 | 0.3 |
-| rules-ext | +repair | 17.0 [13.6-20.2] | 86.9 | 78.9 | 0.0 | 100.0 | - |
+| crf | raw | 33.2 [29.2-37.4] | 91.3 | 88.3 | 0.0 | 100.0 | 2.6 |
+| crf | +repair | 55.4 [51.0-59.6] | 92.5 | 96.6 | 0.0 | 100.0 | - |
+| rules | raw | 9.6 [7.0-12.2] | 85.1 | 76.5 | 0.0 | 100.0 | 0.4 |
+| rules | +repair | 16.8 [13.6-20.2] | 86.7 | 78.9 | 0.0 | 100.0 | - |
+| rules-ext | raw | 13.8 [10.6-17.0] | 85.1 | 83.5 | 0.0 | 100.0 | 0.4 |
+| rules-ext | +repair | 23.4 [19.4-27.2] | 86.9 | 87.2 | 0.0 | 100.0 | - |
 
 ## ID, 5% noise (n=500)
 
 | system | post-proc | doc EM [95% CI] | field EM (macro) | item F1 (strict) | hallucination | JSON valid | ms/doc |
 |---|---|---|---|---|---|---|---|
-| crf | raw | 4.6 [2.8-6.4] | 78.9 | 73.2 | 0.0 | 100.0 | 2.7 |
-| crf | +repair | 19.2 [16.0-23.0] | 81.8 | 85.9 | 0.0 | 100.0 | - |
-| rules | raw | 0.4 [0.0-1.0] | 62.7 | 57.2 | 0.0 | 100.0 | 0.4 |
-| rules | +repair | 1.4 [0.6-2.6] | 64.6 | 59.4 | 0.0 | 100.0 | - |
-| rules-ext | raw | 0.4 [0.0-1.0] | 62.7 | 57.2 | 0.0 | 100.0 | 0.4 |
-| rules-ext | +repair | 1.4 [0.6-2.6] | 64.7 | 59.5 | 0.0 | 100.0 | - |
+| crf | raw | 4.6 [2.8-6.4] | 78.9 | 73.2 | 0.0 | 100.0 | 2.3 |
+| crf | +repair | 18.4 [15.2-21.8] | 80.7 | 85.9 | 0.0 | 100.0 | - |
+| rules | raw | 0.4 [0.0-1.0] | 62.7 | 57.2 | 0.0 | 100.0 | 0.3 |
+| rules | +repair | 1.4 [0.6-2.6] | 64.4 | 59.4 | 0.0 | 100.0 | - |
+| rules-ext | raw | 1.0 [0.2-2.0] | 62.7 | 63.4 | 0.0 | 100.0 | 0.4 |
+| rules-ext | +repair | 2.6 [1.4-4.0] | 64.7 | 66.6 | 0.0 | 100.0 | - |
 
 ## OOD layout, 2% (n=300)
 
 | system | post-proc | doc EM [95% CI] | field EM (macro) | item F1 (strict) | hallucination | JSON valid | ms/doc |
 |---|---|---|---|---|---|---|---|
-| crf | raw | 0.0 [0.0-0.0] | 53.3 | 1.6 | 0.0 | 100.0 | 2.0 |
-| crf | +repair | 0.0 [0.0-0.0] | 65.0 | 18.8 | 0.0 | 100.0 | - |
+| crf | raw | 0.0 [0.0-0.0] | 78.3 | 1.6 | 0.0 | 100.0 | 4.0 |
+| crf | +repair | 4.3 [2.3-7.0] | 85.4 | 18.9 | 0.0 | 100.0 | - |
 | rules | raw | 0.0 [0.0-0.0] | 60.5 | 0.0 | 0.0 | 100.0 | 0.3 |
 | rules | +repair | 0.0 [0.0-0.0] | 60.5 | 0.0 | 0.0 | 100.0 | - |
-| rules-ext | raw | 13.7 [10.0-17.3] | 83.7 | 79.3 | 0.0 | 100.0 | 0.3 |
-| rules-ext | +repair | 21.7 [17.0-26.3] | 85.8 | 81.7 | 0.0 | 100.0 | - |
+| rules-ext | raw | 15.3 [11.3-19.3] | 83.7 | 81.5 | 0.0 | 100.0 | 0.3 |
+| rules-ext | +repair | 24.7 [20.0-29.7] | 85.4 | 84.7 | 0.0 | 100.0 | - |
 
 ## OOD language (ES), 2% (n=300)
 
 | system | post-proc | doc EM [95% CI] | field EM (macro) | item F1 (strict) | hallucination | JSON valid | ms/doc |
 |---|---|---|---|---|---|---|---|
-| crf | raw | 9.0 [6.0-12.7] | 80.9 | 88.9 | 0.0 | 100.0 | 2.6 |
-| crf | +repair | 17.3 [13.0-21.7] | 82.0 | 95.6 | 0.0 | 100.0 | - |
-| rules | raw | 0.0 [0.0-0.0] | 53.7 | 70.8 | 0.0 | 100.0 | 0.4 |
+| crf | raw | 10.3 [7.0-14.0] | 82.2 | 88.9 | 0.0 | 100.0 | 2.4 |
+| crf | +repair | 19.0 [14.7-23.3] | 83.3 | 96.5 | 0.0 | 100.0 | - |
+| rules | raw | 0.0 [0.0-0.0] | 53.7 | 70.8 | 0.0 | 100.0 | 0.3 |
 | rules | +repair | 0.0 [0.0-0.0] | 58.1 | 71.8 | 0.0 | 100.0 | - |
-| rules-ext | raw | 5.3 [3.0-8.3] | 82.0 | 71.2 | 0.0 | 100.0 | 0.4 |
-| rules-ext | +repair | 9.7 [6.7-13.0] | 83.8 | 73.0 | 0.0 | 100.0 | - |
+| rules-ext | raw | 11.0 [7.7-14.7] | 82.0 | 83.8 | 0.0 | 100.0 | 0.4 |
+| rules-ext | +repair | 21.0 [16.7-25.3] | 83.8 | 86.9 | 0.0 | 100.0 | - |
+
+## OOD VAT rates (unseen), 2% (n=300)
+
+| system | post-proc | doc EM [95% CI] | field EM (macro) | item F1 (strict) | hallucination | JSON valid | ms/doc |
+|---|---|---|---|---|---|---|---|
+| crf | raw | 27.7 [22.7-32.3] | 90.0 | 87.5 | 0.0 | 100.0 | 2.3 |
+| crf | +repair | 42.7 [36.7-48.0] | 91.0 | 94.4 | 0.0 | 100.0 | - |
+| rules | raw | 6.3 [3.7-9.0] | 82.5 | 74.3 | 0.0 | 100.0 | 0.3 |
+| rules | +repair | 13.0 [9.3-17.0] | 83.9 | 76.5 | 0.0 | 100.0 | - |
+| rules-ext | raw | 9.7 [6.3-13.0] | 82.5 | 82.1 | 0.0 | 100.0 | 0.4 |
+| rules-ext | +repair | 18.7 [14.7-23.3] | 83.9 | 85.3 | 0.0 | 100.0 | - |
+
+## Cash-rounded totals, 2% (n=300)
+
+| system | post-proc | doc EM [95% CI] | field EM (macro) | item F1 (strict) | hallucination | JSON valid | ms/doc |
+|---|---|---|---|---|---|---|---|
+| crf | raw | 32.0 [27.0-37.7] | 90.0 | 87.8 | 0.0 | 100.0 | 2.8 |
+| crf | +repair | 27.7 [23.0-32.7] | 85.3 | 95.6 | 0.0 | 100.0 | - |
+| rules | raw | 7.7 [4.7-10.7] | 82.7 | 73.2 | 0.0 | 100.0 | 0.4 |
+| rules | +repair | 6.0 [3.7-8.7] | 81.9 | 75.6 | 0.0 | 100.0 | - |
+| rules-ext | raw | 11.3 [8.0-15.0] | 82.7 | 82.5 | 0.0 | 100.0 | 0.4 |
+| rules-ext | +repair | 11.0 [8.0-14.3] | 81.5 | 86.0 | 0.0 | 100.0 | - |
+
+## Structural noise (merged/dropped/swapped lines) + 2% char (n=300)
+
+| system | post-proc | doc EM [95% CI] | field EM (macro) | item F1 (strict) | hallucination | JSON valid | ms/doc |
+|---|---|---|---|---|---|---|---|
+| crf | raw | 10.3 [7.0-14.0] | 82.3 | 75.6 | 0.0 | 100.0 | 3.2 |
+| crf | +repair | 18.0 [14.0-22.7] | 83.0 | 80.2 | 0.0 | 100.0 | - |
+| rules | raw | 2.3 [1.0-4.3] | 72.3 | 65.3 | 0.0 | 100.0 | 0.3 |
+| rules | +repair | 5.0 [2.7-7.7] | 73.8 | 66.9 | 0.0 | 100.0 | - |
+| rules-ext | raw | 4.3 [2.3-7.0] | 72.2 | 72.2 | 0.0 | 100.0 | 0.4 |
+| rules-ext | +repair | 9.3 [6.3-12.7] | 73.8 | 74.3 | 0.0 | 100.0 | - |
 
 ## Per-field exact match, ID 2% noise (raw -> +repair)
 
 | system | vendor | invoice_no | date | currency | subtotal | tax | total |
 |---|---|---|---|---|---|---|---|
-| crf | 81.4 -> 81.4 | 90.0 -> 90.0 | 90.8 -> 90.8 | 97.6 -> 97.6 | 93.4 -> 97.8 | 95.4 -> 97.0 | 90.2 -> 96.4 |
-| rules | 80.8 -> 80.8 | 83.8 -> 83.8 | 86.8 -> 86.8 | 90.4 -> 90.4 | 82.8 -> 85.2 | 90.4 -> 93.2 | 80.8 -> 88.4 |
-| rules-ext | 80.8 -> 80.8 | 83.8 -> 83.8 | 86.8 -> 86.8 | 90.4 -> 90.4 | 82.8 -> 85.2 | 90.4 -> 93.2 | 80.8 -> 88.4 |
+| crf | 81.4 -> 81.4 | 90.0 -> 90.0 | 90.8 -> 90.8 | 97.6 -> 97.6 | 93.4 -> 97.8 | 95.4 -> 95.4 | 90.2 -> 94.8 |
+| rules | 80.8 -> 80.8 | 83.8 -> 83.8 | 86.8 -> 86.8 | 90.4 -> 90.4 | 82.8 -> 85.2 | 90.4 -> 92.4 | 80.8 -> 87.6 |
+| rules-ext | 80.8 -> 80.8 | 83.8 -> 83.8 | 86.8 -> 86.8 | 90.4 -> 90.4 | 82.8 -> 86.2 | 90.4 -> 92.4 | 80.8 -> 88.0 |
+
+## Repair-layer ablation: effect of the verifier across rate priors and unusual documents
+
+`unseen VAT rates` tests whether gains hold when the rate prior is wrong; `cash-rounded totals` are correct documents whose total is not exactly subtotal+tax, which probes over-correction. money-OK = subtotal, tax and total all exact.
+
+| test set | system | variant | doc EM | field EM (macro) | total EM | money-OK |
+|---|---|---|---|---|---|---|
+| ID, 2% noise | crf | raw | 33.2 | 91.3 | 90.2 | 80.6 |
+| ID, 2% noise | crf | +repair (no prior) | 55.4 | 92.5 | 94.8 | 92.6 |
+| ID, 2% noise | crf | +repair (prior fit on train: 7 rates) | 55.6 | 93.0 | 96.4 | 94.2 |
+| ID, 2% noise | crf | +repair (rounding tol 0.03) | 55.0 | 92.5 | 94.8 | 91.2 |
+| ID, 2% noise | rules | raw | 9.6 | 85.1 | 80.8 | 60.2 |
+| ID, 2% noise | rules | +repair (no prior) | 16.8 | 86.7 | 87.6 | 73.0 |
+| ID, 2% noise | rules | +repair (prior fit on train: 7 rates) | 17.0 | 86.9 | 88.4 | 73.8 |
+| ID, 2% noise | rules | +repair (rounding tol 0.03) | 16.8 | 86.7 | 87.6 | 72.8 |
+| ID, 2% noise | rules-ext | raw | 13.8 | 85.1 | 80.8 | 60.2 |
+| ID, 2% noise | rules-ext | +repair (no prior) | 23.4 | 86.9 | 88.0 | 75.2 |
+| ID, 2% noise | rules-ext | +repair (prior fit on train: 7 rates) | 23.8 | 87.3 | 89.4 | 76.6 |
+| ID, 2% noise | rules-ext | +repair (rounding tol 0.03) | 23.4 | 86.9 | 88.0 | 74.6 |
+| OOD VAT rates (unseen), 2% | crf | raw | 27.7 | 90.0 | 92.0 | 77.7 |
+| OOD VAT rates (unseen), 2% | crf | +repair (no prior) | 42.7 | 91.0 | 93.0 | 88.3 |
+| OOD VAT rates (unseen), 2% | crf | +repair (prior fit on train: 7 rates) | 42.7 | 91.0 | 93.0 | 88.3 |
+| OOD VAT rates (unseen), 2% | crf | +repair (rounding tol 0.03) | 42.7 | 91.0 | 93.7 | 88.3 |
+| OOD VAT rates (unseen), 2% | rules | raw | 6.3 | 82.5 | 81.0 | 53.0 |
+| OOD VAT rates (unseen), 2% | rules | +repair (no prior) | 13.0 | 83.9 | 84.3 | 64.7 |
+| OOD VAT rates (unseen), 2% | rules | +repair (prior fit on train: 7 rates) | 13.0 | 83.9 | 84.3 | 64.7 |
+| OOD VAT rates (unseen), 2% | rules | +repair (rounding tol 0.03) | 13.0 | 83.9 | 84.3 | 64.7 |
+| OOD VAT rates (unseen), 2% | rules-ext | raw | 9.7 | 82.5 | 81.0 | 53.0 |
+| OOD VAT rates (unseen), 2% | rules-ext | +repair (no prior) | 18.7 | 83.9 | 84.0 | 66.0 |
+| OOD VAT rates (unseen), 2% | rules-ext | +repair (prior fit on train: 7 rates) | 18.7 | 83.9 | 84.0 | 66.0 |
+| OOD VAT rates (unseen), 2% | rules-ext | +repair (rounding tol 0.03) | 18.7 | 83.9 | 84.0 | 66.0 |
+| Cash-rounded totals, 2% | crf | raw | 32.0 | 90.0 | 92.0 | 79.3 |
+| Cash-rounded totals, 2% | crf | +repair (no prior) | 27.7 | 85.3 | 56.0 | 49.7 |
+| Cash-rounded totals, 2% | crf | +repair (prior fit on train: 7 rates) | 28.0 | 85.9 | 58.3 | 51.0 |
+| Cash-rounded totals, 2% | crf | +repair (rounding tol 0.03) | 47.0 | 90.2 | 91.0 | 83.3 |
+| Cash-rounded totals, 2% | rules | raw | 7.7 | 82.7 | 76.7 | 52.0 |
+| Cash-rounded totals, 2% | rules | +repair (no prior) | 6.0 | 81.9 | 68.0 | 48.0 |
+| Cash-rounded totals, 2% | rules | +repair (prior fit on train: 7 rates) | 6.0 | 82.0 | 68.7 | 48.0 |
+| Cash-rounded totals, 2% | rules | +repair (rounding tol 0.03) | 12.7 | 83.5 | 79.3 | 59.3 |
+| Cash-rounded totals, 2% | rules-ext | raw | 11.3 | 82.7 | 76.7 | 52.0 |
+| Cash-rounded totals, 2% | rules-ext | +repair (no prior) | 11.0 | 81.5 | 64.3 | 46.3 |
+| Cash-rounded totals, 2% | rules-ext | +repair (prior fit on train: 7 rates) | 11.0 | 81.7 | 65.3 | 46.7 |
+| Cash-rounded totals, 2% | rules-ext | +repair (rounding tol 0.03) | 18.7 | 83.7 | 79.3 | 61.0 |
+| Structural noise (merged/dropped/swapped lines) + 2% char | crf | raw | 10.3 | 82.3 | 84.7 | 59.0 |
+| Structural noise (merged/dropped/swapped lines) + 2% char | crf | +repair (no prior) | 18.0 | 83.0 | 86.7 | 68.0 |
+| Structural noise (merged/dropped/swapped lines) + 2% char | crf | +repair (prior fit on train: 7 rates) | 19.0 | 83.9 | 89.7 | 71.0 |
+| Structural noise (merged/dropped/swapped lines) + 2% char | crf | +repair (rounding tol 0.03) | 18.0 | 83.1 | 87.0 | 68.0 |
+| Structural noise (merged/dropped/swapped lines) + 2% char | rules | raw | 2.3 | 72.3 | 65.7 | 40.7 |
+| Structural noise (merged/dropped/swapped lines) + 2% char | rules | +repair (no prior) | 5.0 | 73.8 | 71.7 | 52.3 |
+| Structural noise (merged/dropped/swapped lines) + 2% char | rules | +repair (prior fit on train: 7 rates) | 5.0 | 73.9 | 72.0 | 52.7 |
+| Structural noise (merged/dropped/swapped lines) + 2% char | rules | +repair (rounding tol 0.03) | 5.0 | 73.8 | 71.7 | 52.0 |
+| Structural noise (merged/dropped/swapped lines) + 2% char | rules-ext | raw | 4.3 | 72.2 | 65.7 | 40.7 |
+| Structural noise (merged/dropped/swapped lines) + 2% char | rules-ext | +repair (no prior) | 9.3 | 73.8 | 71.7 | 53.7 |
+| Structural noise (merged/dropped/swapped lines) + 2% char | rules-ext | +repair (prior fit on train: 7 rates) | 9.3 | 73.9 | 72.0 | 54.0 |
+| Structural noise (merged/dropped/swapped lines) + 2% char | rules-ext | +repair (rounding tol 0.03) | 9.3 | 73.8 | 72.0 | 53.3 |
 
 ## Selective prediction: can the system know when it is wrong?
 
@@ -83,31 +171,31 @@ Two correctness definitions: *critical* = vendor, date, currency and total all e
 
 | test set | correct = | system | confidence signal | AURC | cov@5% risk | cov@1% risk | error rate (no abstain) |
 |---|---|---|---|---|---|---|---|
-| ID, 2% noise | critical | crf | model only | 0.3108 | 0.6% | 0.6% | 30.4% |
-| ID, 2% noise | critical | crf | validator only | 0.2136 | 0.0% | 0.0% | 30.4% |
-| ID, 2% noise | critical | crf | model x validator | 0.2206 | 0.6% | 0.6% | 30.4% |
-| ID, 2% noise | money | crf | model only | 0.0628 | 65.0% | 0.6% | 5.8% |
-| ID, 2% noise | money | crf | validator only | 0.0294 | 98.0% | 0.0% | 5.8% |
-| ID, 2% noise | money | crf | model x validator | 0.0400 | 98.4% | 0.6% | 5.8% |
-| ID, 2% noise | critical | rules | validator only | 0.3172 | 0.0% | 0.0% | 44.2% |
-| ID, 2% noise | critical | rules | model x validator | 0.3172 | 0.0% | 0.0% | 44.2% |
-| ID, 2% noise | money | rules | validator only | 0.1519 | 0.0% | 0.0% | 26.2% |
-| ID, 2% noise | money | rules | model x validator | 0.1519 | 0.0% | 0.0% | 26.2% |
-| ID, 2% noise | critical | rules-ext | validator only | 0.3199 | 0.0% | 0.0% | 44.2% |
-| ID, 2% noise | critical | rules-ext | model x validator | 0.3199 | 0.0% | 0.0% | 44.2% |
-| ID, 2% noise | money | rules-ext | validator only | 0.1503 | 0.0% | 0.0% | 26.2% |
-| ID, 2% noise | money | rules-ext | model x validator | 0.1503 | 0.0% | 0.0% | 26.2% |
-| ID, 5% noise | critical | crf | model only | 0.5775 | 0.0% | 0.0% | 64.0% |
-| ID, 5% noise | critical | crf | validator only | 0.5035 | 0.0% | 0.0% | 64.0% |
-| ID, 5% noise | critical | crf | model x validator | 0.4744 | 0.0% | 0.0% | 64.0% |
-| ID, 5% noise | money | crf | model only | 0.1578 | 0.6% | 0.6% | 17.6% |
-| ID, 5% noise | money | crf | validator only | 0.0512 | 73.2% | 0.0% | 17.6% |
-| ID, 5% noise | money | crf | model x validator | 0.0401 | 78.6% | 29.2% | 17.6% |
+| ID, 2% noise | critical | crf | model only | 0.3184 | 0.6% | 0.6% | 31.4% |
+| ID, 2% noise | critical | crf | validator only | 0.2256 | 0.0% | 0.0% | 31.4% |
+| ID, 2% noise | critical | crf | model x validator | 0.2328 | 0.6% | 0.6% | 31.4% |
+| ID, 2% noise | money | crf | model only | 0.0879 | 0.6% | 0.6% | 7.4% |
+| ID, 2% noise | money | crf | validator only | 0.0472 | 93.2% | 0.0% | 7.4% |
+| ID, 2% noise | money | crf | model x validator | 0.0663 | 95.2% | 0.6% | 7.4% |
+| ID, 2% noise | critical | rules | validator only | 0.3237 | 0.0% | 0.0% | 44.6% |
+| ID, 2% noise | critical | rules | model x validator | 0.3237 | 0.0% | 0.0% | 44.6% |
+| ID, 2% noise | money | rules | validator only | 0.1632 | 0.0% | 0.0% | 27.0% |
+| ID, 2% noise | money | rules | model x validator | 0.1632 | 0.0% | 0.0% | 27.0% |
+| ID, 2% noise | critical | rules-ext | validator only | 0.3151 | 0.0% | 0.0% | 43.6% |
+| ID, 2% noise | critical | rules-ext | model x validator | 0.3151 | 0.0% | 0.0% | 43.6% |
+| ID, 2% noise | money | rules-ext | validator only | 0.1447 | 0.0% | 0.0% | 24.8% |
+| ID, 2% noise | money | rules-ext | model x validator | 0.1447 | 0.0% | 0.0% | 24.8% |
+| ID, 5% noise | critical | crf | model only | 0.5816 | 0.0% | 0.0% | 65.0% |
+| ID, 5% noise | critical | crf | validator only | 0.5219 | 0.0% | 0.0% | 65.0% |
+| ID, 5% noise | critical | crf | model x validator | 0.4858 | 0.0% | 0.0% | 65.0% |
+| ID, 5% noise | money | crf | model only | 0.1802 | 0.6% | 0.6% | 21.4% |
+| ID, 5% noise | money | crf | validator only | 0.0990 | 0.0% | 0.0% | 21.4% |
+| ID, 5% noise | money | crf | model x validator | 0.0765 | 38.2% | 4.8% | 21.4% |
 | ID, 5% noise | critical | rules | validator only | 0.6865 | 0.0% | 0.0% | 79.6% |
 | ID, 5% noise | critical | rules | model x validator | 0.6865 | 0.0% | 0.0% | 79.6% |
-| ID, 5% noise | money | rules | validator only | 0.4488 | 0.0% | 0.0% | 62.4% |
-| ID, 5% noise | money | rules | model x validator | 0.4488 | 0.0% | 0.0% | 62.4% |
-| ID, 5% noise | critical | rules-ext | validator only | 0.6905 | 0.0% | 0.0% | 79.6% |
-| ID, 5% noise | critical | rules-ext | model x validator | 0.6905 | 0.0% | 0.0% | 79.6% |
-| ID, 5% noise | money | rules-ext | validator only | 0.4435 | 0.0% | 0.0% | 62.2% |
-| ID, 5% noise | money | rules-ext | model x validator | 0.4435 | 0.0% | 0.0% | 62.2% |
+| ID, 5% noise | money | rules | validator only | 0.4659 | 0.0% | 0.0% | 63.2% |
+| ID, 5% noise | money | rules | model x validator | 0.4659 | 0.0% | 0.0% | 63.2% |
+| ID, 5% noise | critical | rules-ext | validator only | 0.6913 | 0.0% | 0.0% | 79.4% |
+| ID, 5% noise | critical | rules-ext | model x validator | 0.6913 | 0.0% | 0.0% | 79.4% |
+| ID, 5% noise | money | rules-ext | validator only | 0.4151 | 0.0% | 0.0% | 60.8% |
+| ID, 5% noise | money | rules-ext | model x validator | 0.4151 | 0.0% | 0.0% | 60.8% |

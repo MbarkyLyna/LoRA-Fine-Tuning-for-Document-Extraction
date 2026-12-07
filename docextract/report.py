@@ -21,12 +21,15 @@ from .evaluate import read_preds, score  # noqa: E402
 from .metrics import aggregate, coverage_at_risk, eval_doc, risk_coverage  # noqa: E402
 from .schema import coerce  # noqa: E402
 from .synth import build_all, load  # noqa: E402
-from .validate import checks, repair  # noqa: E402
+from .validate import checks, fit_rate_prior, repair  # noqa: E402
 
 NOISE_SETS = ["test_id_n00", "test_id_n01", "test_id_n02", "test_id_n05"]
-OOD_SETS = ["test_ood_layout_n02", "test_ood_lang_n02"]
+OOD_SETS = ["test_ood_layout_n02", "test_ood_lang_n02", "test_ood_rate_n02", "test_ood_rounding_n02", "test_struct_n02"]
+ABLATION_SETS = ["test_id_n02", "test_ood_rate_n02", "test_ood_rounding_n02", "test_struct_n02"]
 NICE = {"test_id_n00": "ID, 0% noise", "test_id_n01": "ID, 1% noise", "test_id_n02": "ID, 2% noise",
-        "test_id_n05": "ID, 5% noise", "test_ood_layout_n02": "OOD layout, 2%", "test_ood_lang_n02": "OOD language (ES), 2%"}
+        "test_id_n05": "ID, 5% noise", "test_ood_layout_n02": "OOD layout, 2%", "test_ood_lang_n02": "OOD language (ES), 2%",
+        "test_ood_rate_n02": "OOD VAT rates (unseen), 2%", "test_ood_rounding_n02": "Cash-rounded totals, 2%",
+        "test_struct_n02": "Structural noise (merged/dropped/swapped lines) + 2% char"}
 
 
 def fmt(x):
@@ -108,6 +111,32 @@ def run(results="results", data="data"):
             r, p = summ[s][ts]["raw"], summ[s][ts]["repair"]
             md.append(f"| {s} | " + " | ".join(f"{fmt(r['em_' + k])} -> {fmt(p['em_' + k])}" for k in
                       ["vendor", "invoice_number", "date", "currency", "subtotal", "tax", "total"]) + " |")
+    # ---- repair-layer ablation: rate-prior + over-correction probes
+    prior = fit_rate_prior(load(D / "train.jsonl"))
+    variants = {"raw": None, "+repair (no prior)": repair,
+                f"+repair (prior fit on train: {len(prior)} rates)": lambda p: repair(p, rates=prior),
+                "+repair (rounding tol 0.03)": lambda p: repair(p, rounding_tol=0.03)}
+    md += ["\n## Repair-layer ablation: effect of the verifier across rate priors and unusual documents\n",
+           "`unseen VAT rates` tests whether gains hold when the rate prior is wrong; `cash-rounded totals` are correct "
+           "documents whose total is not exactly subtotal+tax, which probes over-correction. money-OK = subtotal, tax and "
+           "total all exact.\n",
+           "| test set | system | variant | doc EM | field EM (macro) | total EM | money-OK |", "|---|---|---|---|---|---|---|"]
+    ablation = {}
+    for ts in ABLATION_SETS:
+        for s_ in systems:
+            if ts not in found[s_]:
+                continue
+            docs = [d for d in gold[ts] if d["id"] in common[ts]]
+            preds = read_preds(found[s_][ts])
+            for vname, fn in variants.items():
+                rows = score(preds, docs, use_repair=fn or False)
+                a = aggregate(rows)
+                money = float(np.mean([r["money_ok"] for r in rows]))
+                ablation[f"{ts}|{s_}|{vname}"] = {"doc_em": a["doc_em"], "field_em": a["field_em_macro"],
+                                                   "em_total": a["em_total"], "money_ok": money}
+                md.append(f"| {NICE[ts]} | {s_} | {vname} | {fmt(a['doc_em'])} | {fmt(a['field_em_macro'])} | "
+                          f"{fmt(a['em_total'])} | {fmt(money)} |")
+    (R / "ablation_repair.json").write_text(json.dumps(ablation, indent=2))
     # ---- selective prediction
     md += ["\n## Selective prediction: can the system know when it is wrong?\n",
            "Two correctness definitions: *critical* = vendor, date, currency and total all exact; *money* = subtotal, tax "
@@ -168,14 +197,17 @@ def make_figures(R: Path, summ, systems, rc_curves):
     ax[0].legend(fontsize=7)
     fig.tight_layout(); fig.savefig(fig_dir / "noise_robustness.png", dpi=150); plt.close(fig)
 
-    fig, ax = plt.subplots(figsize=(7, 3.8))
+    groups = ["test_id_n02"] + OOD_SETS
+    glabels = ["in-dist\n(2% noise)", "unseen\nlayout", "unseen\nlanguage", "unseen\nVAT rates", "cash-rounded\ntotals", "structural\nnoise"]
+    fig, ax = plt.subplots(figsize=(10, 3.9))
     w = 0.8 / max(len(systems), 1)
     for i, s in enumerate(systems):
-        vals = [100 * summ[s][ts]["repair"]["field_em_macro"] if ts in summ[s] else 0 for ts in ["test_id_n02"] + OOD_SETS]
-        ax.bar(np.arange(3) + i * w, vals, w, label=s)
-    ax.set_xticks(np.arange(3) + w * (len(systems) - 1) / 2)
-    ax.set_xticklabels(["in-distribution\n(2% noise)", "unseen layout", "unseen language"])
-    ax.set_ylabel("field EM, +repair (%)"); ax.set_title("Generalisation to unseen layouts / languages"); ax.legend(fontsize=7)
+        vals = [100 * summ[s][ts]["repair"]["field_em_macro"] if ts in summ[s] else 0 for ts in groups]
+        ax.bar(np.arange(len(groups)) + i * w, vals, w, label=s)
+    ax.set_xticks(np.arange(len(groups)) + w * (len(systems) - 1) / 2)
+    ax.set_xticklabels(glabels, fontsize=8)
+    ax.set_ylabel("field EM, +repair (%)"); ax.set_title("Generalisation to unseen layouts / languages / rates / structural noise")
+    ax.legend(fontsize=7)
     fig.tight_layout(); fig.savefig(fig_dir / "ood_generalisation.png", dpi=150); plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(6, 4))

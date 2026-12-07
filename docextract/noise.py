@@ -46,3 +46,21 @@ def apply_noise(lines: list[list[tuple[str, str]]], p: float, rng: random.Random
                 nl.append((piece, lab))
         new.append(nl)
     return new
+
+
+def apply_structural(lines, rng: random.Random, p_merge=0.08, p_drop=0.04, p_swap=0.04):
+    """Layout-level OCR failures that per-character noise cannot produce: two lines merged into one, a line
+    dropped entirely (its gold value then becomes unrecoverable, as on a real missed line), and adjacent lines
+    swapped (column/reading-order errors). Token labels travel with their tokens so CRF supervision stays aligned."""
+    out, i = [], 0
+    while i < len(lines):
+        r = rng.random()
+        if r < p_drop:
+            i += 1
+        elif r < p_drop + p_merge and i + 1 < len(lines):
+            out.append(lines[i] + lines[i + 1]); i += 2
+        elif r < p_drop + p_merge + p_swap and i + 1 < len(lines):
+            out += [lines[i + 1], lines[i]]; i += 2
+        else:
+            out.append(lines[i]); i += 1
+    return out

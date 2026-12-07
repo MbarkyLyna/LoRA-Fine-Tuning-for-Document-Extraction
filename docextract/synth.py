@@ -1,7 +1,7 @@
 """Synthetic OCR-style invoice/receipt generator with exact gold labels.
 
 Why synthetic: no restricted data, perfect labels (token level + JSON), controllable
-noise and *held-out layouts/languages* for out-of-distribution testing. The honest
+noise and *held-out layouts/languages* for out-of-distribution testing. The known
 limitation (synthetic != real scans) is discussed in docs/LIMITATIONS.md.
 
 Splits
@@ -9,6 +9,10 @@ Splits
   test_id_nXX           same layouts, *disjoint* vendor/product vocabulary, per-char noise XX% (00,01,02,05)
   test_ood_layout_n02   unseen layout E (English labels never seen in training)
   test_ood_lang_n02     seen layout A but unseen language (Spanish)
+  test_ood_rate_n02     in-distribution layouts but VAT rates never seen in training (rate-prior probe)
+  test_ood_rounding_n02 in-distribution layouts but totals cash-rounded to 0.05 (arithmetic no longer exact:
+                        measures whether the repair layer HARMS correct-but-unusual documents)
+  test_struct_n02       in-distribution layouts with 2% char noise + merged / dropped / swapped lines
 """
 from __future__ import annotations
 
@@ -18,7 +22,7 @@ import json
 import random
 from pathlib import Path
 
-from .noise import apply_noise
+from .noise import apply_noise, apply_structural
 
 ADJ = ["Atlas", "Nova", "Delta", "Blue", "Sahara", "Carthage", "Orion", "Vertex", "Lumen", "Cedar",
        "Zenith", "Pioneer", "Harbor", "Summit", "Aurora", "Falcon", "Olive", "Quantum", "Nimbus", "Mistral",
@@ -82,7 +86,11 @@ def _iban(rng):
         " ".join(str(rng.randint(1000, 9999)) for _ in range(4))
 
 
-def make_gold(rng, pool, layout, currency):
+TRAIN_RATES = [0, 5, 7, 10, 19, 20, 21]
+OOD_RATES = [6, 8, 12, 15, 16, 18, 22, 25]  # all >= 1 point away from every training rate
+
+
+def make_gold(rng, pool, layout, currency, rates=None, cash_rounding=False):
     adjs, nouns, prods = pool
     decimals = 3 if currency == "TND" else 2
     lang_for_suffix = rng.choice(["en", "fr", "de"])
@@ -94,7 +102,7 @@ def make_gold(rng, pool, layout, currency):
         items.append({"description": rng.choice(prods), "qty": qty, "unit_price": unit,
                       "amount": round(qty * unit, decimals)})
     sub = round(sum(i["amount"] for i in items), decimals)
-    rate = rng.choice([0, 5, 7, 10, 19, 20, 21])
+    rate = rng.choice(rates or TRAIN_RATES)
     tax = round(sub * rate / 100, decimals)
     date = dt.date(2022, 1, 1) + dt.timedelta(days=rng.randint(0, 1640))
     inv = None
@@ -106,6 +114,8 @@ def make_gold(rng, pool, layout, currency):
             "subtotal": sub, "tax": tax, "total": round(sub + tax, decimals), "items": items}
     if layout == "receipt" and rng.random() < 0.3:
         gold["subtotal"] = None  # receipt without subtotal line
+    if cash_rounding and decimals == 2:  # cash rounding to the nearest 0.05, as on many real receipts
+        gold["total"] = round(round((sub + tax) / 0.05) * 0.05, 2)
     return gold, rate, decimals, date
 
 
@@ -168,15 +178,18 @@ def render(gold, layout, lang, style, rate, decimals, date, rng):
     return lines
 
 
-def make_doc(rng, split_pool, layout, lang, noise_p, doc_id, split):
+def make_doc(rng, split_pool, layout, lang, noise_p, doc_id, split, rates=None, cash_rounding=False, struct=False):
     currency = rng.choices(["EUR", "USD", "TND"], [0.45, 0.3, 0.25])[0]
-    gold, rate, decimals, date = make_gold(rng, SPLIT_POOLS[split_pool], layout, currency)
+    gold, rate, decimals, date = make_gold(rng, SPLIT_POOLS[split_pool], layout, currency, rates, cash_rounding)
     style = rng.choice(AMOUNT_STYLES[lang])
     lines = render(gold, layout, lang, style, rate, decimals, date, rng)
     lines = apply_noise(lines, noise_p, rng)
+    if struct:
+        lines = apply_structural(lines, rng)
     text = "\n".join(" ".join(t for t, _ in ln) for ln in lines)
     return {"id": doc_id, "text": text, "lines": [[list(t) for t in ln] for ln in lines], "gold": gold,
-            "meta": {"layout": layout, "lang": lang, "noise": noise_p, "style": style, "split": split}}
+            "meta": {"layout": layout, "lang": lang, "noise": noise_p, "style": style, "split": split,
+                     "rate": rate, "cash_rounding": cash_rounding, "struct": struct}}
 
 
 ID_MIX = [("invoice", "en"), ("invoice", "fr"), ("invoice", "de"), ("receipt", "en"), ("receipt", "fr"),
@@ -184,12 +197,12 @@ ID_MIX = [("invoice", "en"), ("invoice", "fr"), ("invoice", "de"), ("receipt", "
 TRAIN_NOISE = [0.0, 0.01, 0.02, 0.04]
 
 
-def build_split(name, n, seed, pool, mix, noise_choices):
+def build_split(name, n, seed, pool, mix, noise_choices, **doc_kw):
     rng = random.Random(seed)
     docs = []
     for i in range(n):
         layout, lang = rng.choice(mix)
-        docs.append(make_doc(rng, pool, layout, lang, rng.choice(noise_choices), f"{name}-{i:05d}", name))
+        docs.append(make_doc(rng, pool, layout, lang, rng.choice(noise_choices), f"{name}-{i:05d}", name, **doc_kw))
     return docs
 
 
@@ -204,6 +217,10 @@ def build_all(out: Path, n_train=3000, n_val=500, n_test=500, n_ood=300, seed=12
     splits["test_ood_layout_n02"] = build_split("test_ood_layout_n02", n_ood, seed + 20, "test",
                                                 [("ood_e", "en_e")], [0.02])
     splits["test_ood_lang_n02"] = build_split("test_ood_lang_n02", n_ood, seed + 30, "test", [("invoice", "es")], [0.02])
+    splits["test_ood_rate_n02"] = build_split("test_ood_rate_n02", n_ood, seed + 40, "test", ID_MIX, [0.02], rates=OOD_RATES)
+    splits["test_ood_rounding_n02"] = build_split("test_ood_rounding_n02", n_ood, seed + 50, "test", ID_MIX, [0.02],
+                                                  cash_rounding=True)
+    splits["test_struct_n02"] = build_split("test_struct_n02", n_ood, seed + 60, "test", ID_MIX, [0.02], struct=True)
     for name, docs in splits.items():
         with open(out / f"{name}.jsonl", "w", encoding="utf-8") as f:
             for d in docs:

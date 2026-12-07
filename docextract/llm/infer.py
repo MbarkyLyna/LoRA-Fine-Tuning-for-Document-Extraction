@@ -31,13 +31,15 @@ def main():
     ap.add_argument("--shots", type=int, default=0, help="few-shot examples from train (base-model baseline)")
     ap.add_argument("--bs", type=int, default=8)
     ap.add_argument("--max-new-tokens", type=int, default=640)
+    ap.add_argument("--fields", default=None, help="comma list for partial-label data, e.g. vendor,date,total (SROIE)")
     a = ap.parse_args()
 
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     dev = "cuda" if torch.cuda.is_available() else "cpu"
-    dtype = torch.bfloat16 if dev == "cuda" and torch.cuda.is_bf16_supported() else (torch.float16 if dev == "cuda" else torch.float32)
+    bf16 = dev == "cuda" and torch.cuda.get_device_capability()[0] >= 8  # not is_bf16_supported(): True (emulated) on a T4
+    dtype = torch.bfloat16 if bf16 else (torch.float16 if dev == "cuda" else torch.float32)
     tok = AutoTokenizer.from_pretrained(a.model, padding_side="left")
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
@@ -46,14 +48,15 @@ def main():
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, a.adapter).merge_and_unload()  # no adapter overhead at inference
     model.eval()
-    shots = load(Path(a.data) / "train.jsonl")[: a.shots] if a.shots else None
+    fields = a.fields.split(",") if a.fields else None
+    shots = load(Path(a.data) / ("train.jsonl" if not fields else "sroie_train.jsonl"))[: a.shots] if a.shots else None
 
     for ts in a.testset:
         docs = load(Path(a.data) / f"{ts}.jsonl")[: a.limit]
         recs = []
         for i in range(0, len(docs), a.bs):
             batch = docs[i:i + a.bs]
-            prompts = [tok.apply_chat_template(build_messages(d["text"], shots), tokenize=False, add_generation_prompt=True)
+            prompts = [tok.apply_chat_template(build_messages(d["text"], shots, fields), tokenize=False, add_generation_prompt=True)
                        for d in batch]
             enc = tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to(dev)
             t0 = time.perf_counter()

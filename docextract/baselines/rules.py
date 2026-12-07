@@ -49,6 +49,40 @@ def _item(line: str):
             "amount": parse_amount(a.group())}
 
 
+RE_META_LINE = re.compile(r"\b(date|datum|fecha|issued|facture|rechnung|invoice|bill|factura|due|tel)\b", re.I)
+_TAIL = re.compile(r"^(?:\d{1,3}(?:[.,]\d{3})+[.,]\d{2,3}|\d+(?:[.,]\d+)?)$")
+_GROUP = re.compile(r"^\d{3}[.,]\d{2,3}$")  # a token that can be the tail of a space-grouped number
+
+
+def _num_candidates(toks, end):
+    """Ways to read a number ending at toks[end-1]: (value, start_index). A token like '505,84' preceded by
+    a 1-3 digit token may be the space-grouped '1 505,84' or two separate numbers: the caller decides."""
+    out = []
+    if end <= 0 or not _TAIL.match(toks[end - 1]):
+        return out
+    out.append((parse_amount(toks[end - 1]), end - 1))
+    if end >= 2 and _GROUP.match(toks[end - 1]) and re.fullmatch(r"\d{1,3}", toks[end - 2]):
+        out.append((parse_amount(toks[end - 2] + " " + toks[end - 1]), end - 2))
+    return out
+
+
+def _item_arith(line: str):
+    """Parse '<desc> <qty> [x|] <unit> <amount>' choosing, among the possible groupings of space-separated
+    thousands, the one where qty * unit == amount. This is the classic regex ambiguity ('8 188,23 1 505,84')
+    resolved with the same arithmetic the verifier uses. Returns None when no grouping is arithmetically consistent."""
+    toks = [t for t in line.replace("|", " ").split() if t != "x"]
+    for a_val, a_start in _num_candidates(toks, len(toks)):
+        for u_val, u_start in _num_candidates(toks, a_start):
+            if u_start < 1 or not re.fullmatch(r"\d{1,2}", toks[u_start - 1]):
+                continue
+            q_val = parse_amount(toks[u_start - 1])
+            if None in (a_val, u_val, q_val) or abs(q_val * u_val - a_val) > 0.0006 + 1e-9:
+                continue
+            desc = " ".join(toks[: u_start - 1]).strip()
+            return {"description": desc, "qty": q_val, "unit_price": u_val, "amount": a_val}
+    return None
+
+
 def predict(text: str, extended: bool = False) -> dict:
     re_inv, re_sub, re_tax = (RE_INV_X, RE_SUB_X, RE_TAX_X) if extended else (RE_INV, RE_SUB, RE_TAX)
     lines = [l for l in text.split("\n") if l.strip()]
@@ -91,8 +125,13 @@ def predict(text: str, extended: bool = False) -> dict:
             out["currency"] = parse_currency(c.group()) if c else None
         else:
             mx = RE_ITEM_X.match(l) if extended else None
-            it = ({"description": mx.group(2), "qty": parse_amount(mx.group(1)), "unit_price": parse_amount(mx.group(3)),
-                   "amount": parse_amount(mx.group(4))} if mx else _item(l))
+            if mx:
+                it = {"description": mx.group(2), "qty": parse_amount(mx.group(1)), "unit_price": parse_amount(mx.group(3)),
+                      "amount": parse_amount(mx.group(4))}
+            elif extended:  # v2.1: header/date lines are not items; arithmetic-checked grouping of thousands
+                it = None if RE_META_LINE.search(l) else (_item_arith(l) or _item(l))
+            else:
+                it = _item(l)
             if it:
                 out["items"].append(it)
     return out

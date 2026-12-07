@@ -79,7 +79,10 @@ def convert(src: Path, out: Path, seed=0, n_test=126):
     random.Random(seed).shuffle(docs)
     test, train = docs[:n_test], docs[n_test:]
     out.mkdir(parents=True, exist_ok=True)
-    for name, ds in (("sroie_train", train), ("sroie_test", test)):
+    # LoRA fine-tuning needs its own validation split: carve it from train (never from test). `sroie_train` stays whole
+    # because the CRF baselines were fitted on it.
+    lora_val, lora_train = train[-60:], train[:-60]
+    for name, ds in (("sroie_train", train), ("sroie_test", test), ("sroie_lora_train", lora_train), ("sroie_lora_val", lora_val)):
         (out / f"{name}.jsonl").write_text("\n".join(json.dumps(d, ensure_ascii=False) for d in ds) + "\n", encoding="utf-8")
     print(f"converted {len(docs)} of {len(ids)} receipts (dropped {len(ids) - len(docs)} with unparseable date/total); "
           f"train={len(train)} test={len(test)}")

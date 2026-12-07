@@ -4,7 +4,8 @@ set -euo pipefail
 MODEL=${MODEL:-Qwen/Qwen2.5-0.5B-Instruct}
 NAME=${NAME:-qwen05b}
 LIMIT=${LIMIT:-200}
-SETS="test_id_n00 test_id_n01 test_id_n02 test_id_n05 test_ood_layout_n02 test_ood_lang_n02"
+SETS="test_id_n00 test_id_n01 test_id_n02 test_id_n05 test_ood_layout_n02 test_ood_lang_n02 test_ood_rate_n02 test_ood_rounding_n02 test_struct_n02"
+python scripts/smoke_test_llm.py   # fail fast (1 min) before the long run
 python -m docextract.synth --out data
 # 1) benchmark the *untuned* base model first: LoRA must beat this to justify itself
 python -m docextract.llm.infer --model "$MODEL" --name "${NAME}-fewshot2" --shots 2 --testset $SETS --limit "$LIMIT"

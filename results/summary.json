@@ -47,7 +47,7 @@
           1.0
         ]
       },
-      "latency_s": 0.0023211215120004453,
+      "latency_s": 0.002340909236000698,
       "n": 500
     },
     "test_id_n01": {
@@ -76,15 +76,15 @@
       },
       "repair": {
         "n": 500,
-        "doc_em": 0.702,
+        "doc_em": 0.692,
         "em_vendor": 0.88,
         "em_invoice_number": 0.952,
         "em_date": 0.92,
         "em_currency": 0.982,
         "em_subtotal": 0.992,
-        "em_tax": 0.982,
-        "em_total": 0.982,
-        "field_em_macro": 0.9557142857142857,
+        "em_tax": 0.966,
+        "em_total": 0.966,
+        "field_em_macro": 0.9511428571428572,
         "item_f1_strict": 0.9876543209876543,
         "item_f1_loose": 0.9907407407407407,
         "anls_vendor": 0.9916445636149197,
@@ -93,11 +93,11 @@
         "json_valid": 1.0,
         "arith_consistent": 0.864,
         "doc_em_ci95": [
-          0.666,
-          0.742
+          0.65595,
+          0.734
         ]
       },
-      "latency_s": 0.0021942392999995943,
+      "latency_s": 0.002379677707992414,
       "n": 500
     },
     "test_id_n02": {
@@ -114,8 +114,8 @@
         "field_em_macro": 0.9125714285714286,
         "item_f1_strict": 0.8834080717488789,
         "item_f1_loose": 0.9431988041853513,
-        "anls_vendor": 0.9851191281370848,
-        "anls_invoice": 0.9871658730158731,
+        "anls_vendor": 0.9870014810782612,
+        "anls_invoice": 0.9889436507936508,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
         "arith_consistent": 0.45,
@@ -126,28 +126,28 @@
       },
       "repair": {
         "n": 500,
-        "doc_em": 0.556,
+        "doc_em": 0.554,
         "em_vendor": 0.814,
         "em_invoice_number": 0.9,
         "em_date": 0.908,
         "em_currency": 0.976,
         "em_subtotal": 0.978,
-        "em_tax": 0.97,
-        "em_total": 0.964,
-        "field_em_macro": 0.9299999999999999,
+        "em_tax": 0.954,
+        "em_total": 0.948,
+        "field_em_macro": 0.9254285714285714,
         "item_f1_strict": 0.9656203288490284,
         "item_f1_loose": 0.9830592924763328,
-        "anls_vendor": 0.9851191281370848,
-        "anls_invoice": 0.9871658730158731,
+        "anls_vendor": 0.9870014810782612,
+        "anls_invoice": 0.9889436507936508,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
-        "arith_consistent": 0.776,
+        "arith_consistent": 0.778,
         "doc_em_ci95": [
-          0.512,
-          0.59805
+          0.51,
+          0.596
         ]
       },
-      "latency_s": 0.0022961422239991406,
+      "latency_s": 0.002636098603998562,
       "n": 500
     },
     "test_id_n05": {
@@ -164,7 +164,7 @@
         "field_em_macro": 0.7891428571428571,
         "item_f1_strict": 0.7318076626382104,
         "item_f1_loose": 0.8660323990743122,
-        "anls_vendor": 0.9656359120669492,
+        "anls_vendor": 0.9672073406383779,
         "anls_invoice": 0.971129365079365,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
@@ -176,78 +176,78 @@
       },
       "repair": {
         "n": 500,
-        "doc_em": 0.192,
+        "doc_em": 0.184,
         "em_vendor": 0.59,
         "em_invoice_number": 0.76,
         "em_date": 0.71,
         "em_currency": 0.934,
         "em_subtotal": 0.888,
-        "em_tax": 0.93,
-        "em_total": 0.916,
-        "field_em_macro": 0.8182857142857144,
+        "em_tax": 0.892,
+        "em_total": 0.878,
+        "field_em_macro": 0.8074285714285715,
         "item_f1_strict": 0.8593468758035485,
         "item_f1_loose": 0.9164309591154539,
-        "anls_vendor": 0.9656359120669492,
+        "anls_vendor": 0.9672073406383779,
         "anls_invoice": 0.971129365079365,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
-        "arith_consistent": 0.448,
+        "arith_consistent": 0.45,
         "doc_em_ci95": [
-          0.16,
-          0.23
+          0.152,
+          0.218
         ]
       },
-      "latency_s": 0.0026678421360006154,
+      "latency_s": 0.002285152217995801,
       "n": 500
     },
     "test_ood_lang_n02": {
       "raw": {
         "n": 300,
-        "doc_em": 0.09,
+        "doc_em": 0.10333333333333333,
         "em_vendor": 0.8033333333333333,
-        "em_invoice_number": 0.86,
+        "em_invoice_number": 0.8633333333333333,
         "em_date": 0.31666666666666665,
         "em_currency": 0.9833333333333333,
-        "em_subtotal": 0.82,
+        "em_subtotal": 0.91,
         "em_tax": 0.95,
         "em_total": 0.9266666666666666,
-        "field_em_macro": 0.8085714285714286,
+        "field_em_macro": 0.8219047619047618,
         "item_f1_strict": 0.8890681726502622,
         "item_f1_loose": 0.9382815651472368,
         "anls_vendor": 0.9863328680550042,
-        "anls_invoice": 0.9797142857142856,
+        "anls_invoice": 0.9830476190476191,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
-        "arith_consistent": 0.52,
+        "arith_consistent": 0.5133333333333333,
         "doc_em_ci95": [
-          0.06,
-          0.12666666666666668
+          0.07,
+          0.14
         ]
       },
       "repair": {
         "n": 300,
-        "doc_em": 0.17333333333333334,
+        "doc_em": 0.19,
         "em_vendor": 0.8033333333333333,
-        "em_invoice_number": 0.86,
+        "em_invoice_number": 0.8633333333333333,
         "em_date": 0.31666666666666665,
         "em_currency": 0.9833333333333333,
-        "em_subtotal": 0.8566666666666667,
-        "em_tax": 0.96,
-        "em_total": 0.9566666666666667,
-        "field_em_macro": 0.8195238095238097,
-        "item_f1_strict": 0.9560306575231948,
-        "item_f1_loose": 0.9697458652682532,
+        "em_subtotal": 0.9533333333333334,
+        "em_tax": 0.95,
+        "em_total": 0.96,
+        "field_em_macro": 0.8328571428571429,
+        "item_f1_strict": 0.9649052037111738,
+        "item_f1_loose": 0.9737797498991528,
         "anls_vendor": 0.9863328680550042,
-        "anls_invoice": 0.9797142857142856,
+        "anls_invoice": 0.9830476190476191,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
-        "arith_consistent": 0.7933333333333333,
+        "arith_consistent": 0.83,
         "doc_em_ci95": [
-          0.13,
-          0.21666666666666667
+          0.14666666666666667,
+          0.23333333333333334
         ]
       },
-      "latency_s": 0.0025581969333329842,
+      "latency_s": 0.0024242995266695287,
       "n": 300
     },
     "test_ood_layout_n02": {
@@ -255,20 +255,20 @@
         "n": 300,
         "doc_em": 0.0,
         "em_vendor": 0.79,
-        "em_invoice_number": 0.8166666666666667,
-        "em_date": 0.30666666666666664,
-        "em_currency": 0.0033333333333333335,
-        "em_subtotal": 0.8833333333333333,
-        "em_tax": 0.93,
-        "em_total": 0.0033333333333333335,
-        "field_em_macro": 0.5333333333333333,
+        "em_invoice_number": 0.8266666666666667,
+        "em_date": 0.71,
+        "em_currency": 0.97,
+        "em_subtotal": 0.8966666666666666,
+        "em_tax": 0.9333333333333333,
+        "em_total": 0.35333333333333333,
+        "field_em_macro": 0.7828571428571429,
         "item_f1_strict": 0.015676567656765675,
         "item_f1_loose": 0.19471947194719472,
         "anls_vendor": 0.9850906010627373,
-        "anls_invoice": 0.9248121693121694,
+        "anls_invoice": 0.9602817460317461,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
-        "arith_consistent": 0.0,
+        "arith_consistent": 0.15666666666666668,
         "doc_em_ci95": [
           0.0,
           0.0
@@ -276,28 +276,178 @@
       },
       "repair": {
         "n": 300,
-        "doc_em": 0.0,
+        "doc_em": 0.043333333333333335,
         "em_vendor": 0.79,
-        "em_invoice_number": 0.8166666666666667,
-        "em_date": 0.30666666666666664,
-        "em_currency": 0.0033333333333333335,
-        "em_subtotal": 0.8833333333333333,
-        "em_tax": 0.93,
-        "em_total": 0.82,
-        "field_em_macro": 0.65,
-        "item_f1_strict": 0.18811881188118812,
-        "item_f1_loose": 0.1963696369636964,
+        "em_invoice_number": 0.8266666666666667,
+        "em_date": 0.71,
+        "em_currency": 0.97,
+        "em_subtotal": 0.9266666666666666,
+        "em_tax": 0.9333333333333333,
+        "em_total": 0.8233333333333334,
+        "field_em_macro": 0.8542857142857143,
+        "item_f1_strict": 0.18894389438943895,
+        "item_f1_loose": 0.1971947194719472,
         "anls_vendor": 0.9850906010627373,
-        "anls_invoice": 0.9248121693121694,
+        "anls_invoice": 0.9602817460317461,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
-        "arith_consistent": 0.0,
+        "arith_consistent": 0.55,
         "doc_em_ci95": [
-          0.0,
-          0.0
+          0.023333333333333334,
+          0.07
         ]
       },
-      "latency_s": 0.0019764880100007075,
+      "latency_s": 0.0039571728033365615,
+      "n": 300
+    },
+    "test_ood_rate_n02": {
+      "raw": {
+        "n": 300,
+        "doc_em": 0.27666666666666667,
+        "em_vendor": 0.8333333333333334,
+        "em_invoice_number": 0.8866666666666667,
+        "em_date": 0.8566666666666667,
+        "em_currency": 0.98,
+        "em_subtotal": 0.9033333333333333,
+        "em_tax": 0.92,
+        "em_total": 0.92,
+        "field_em_macro": 0.9000000000000001,
+        "item_f1_strict": 0.8753076292042657,
+        "item_f1_loose": 0.9302707136997539,
+        "anls_vendor": 0.9886745274133045,
+        "anls_invoice": 0.9866283068783068,
+        "hallucination_rate": 0.0,
+        "json_valid": 1.0,
+        "arith_consistent": 0.3933333333333333,
+        "doc_em_ci95": [
+          0.22666666666666666,
+          0.3234166666666666
+        ]
+      },
+      "repair": {
+        "n": 300,
+        "doc_em": 0.4266666666666667,
+        "em_vendor": 0.8333333333333334,
+        "em_invoice_number": 0.8866666666666667,
+        "em_date": 0.8566666666666667,
+        "em_currency": 0.98,
+        "em_subtotal": 0.96,
+        "em_tax": 0.92,
+        "em_total": 0.93,
+        "field_em_macro": 0.9095238095238096,
+        "item_f1_strict": 0.9442165709598032,
+        "item_f1_loose": 0.9663658736669402,
+        "anls_vendor": 0.9886745274133045,
+        "anls_invoice": 0.9866283068783068,
+        "hallucination_rate": 0.0,
+        "json_valid": 1.0,
+        "arith_consistent": 0.66,
+        "doc_em_ci95": [
+          0.36666666666666664,
+          0.48
+        ]
+      },
+      "latency_s": 0.0023053763933376104,
+      "n": 300
+    },
+    "test_ood_rounding_n02": {
+      "raw": {
+        "n": 300,
+        "doc_em": 0.32,
+        "em_vendor": 0.81,
+        "em_invoice_number": 0.9,
+        "em_date": 0.8466666666666667,
+        "em_currency": 0.9566666666666667,
+        "em_subtotal": 0.91,
+        "em_tax": 0.9566666666666667,
+        "em_total": 0.92,
+        "field_em_macro": 0.9,
+        "item_f1_strict": 0.8783727687837277,
+        "item_f1_loose": 0.9506019095060192,
+        "anls_vendor": 0.9864979084955866,
+        "anls_invoice": 0.9882645502645502,
+        "hallucination_rate": 0.0,
+        "json_valid": 1.0,
+        "arith_consistent": 0.19666666666666666,
+        "doc_em_ci95": [
+          0.27,
+          0.37666666666666665
+        ]
+      },
+      "repair": {
+        "n": 300,
+        "doc_em": 0.27666666666666667,
+        "em_vendor": 0.81,
+        "em_invoice_number": 0.9,
+        "em_date": 0.8466666666666667,
+        "em_currency": 0.9566666666666667,
+        "em_subtotal": 0.9433333333333334,
+        "em_tax": 0.9566666666666667,
+        "em_total": 0.56,
+        "field_em_macro": 0.8533333333333335,
+        "item_f1_strict": 0.9564134495641345,
+        "item_f1_loose": 0.979659609796596,
+        "anls_vendor": 0.9864979084955866,
+        "anls_invoice": 0.9882645502645502,
+        "hallucination_rate": 0.0,
+        "json_valid": 1.0,
+        "arith_consistent": 0.6933333333333334,
+        "doc_em_ci95": [
+          0.22991666666666669,
+          0.32674999999999993
+        ]
+      },
+      "latency_s": 0.002761509206666233,
+      "n": 300
+    },
+    "test_struct_n02": {
+      "raw": {
+        "n": 300,
+        "doc_em": 0.10333333333333333,
+        "em_vendor": 0.7066666666666667,
+        "em_invoice_number": 0.8533333333333334,
+        "em_date": 0.74,
+        "em_currency": 0.9533333333333334,
+        "em_subtotal": 0.7866666666666666,
+        "em_tax": 0.8733333333333333,
+        "em_total": 0.8466666666666667,
+        "field_em_macro": 0.8228571428571427,
+        "item_f1_strict": 0.7555366269165247,
+        "item_f1_loose": 0.8160136286201022,
+        "anls_vendor": 0.859013583407546,
+        "anls_invoice": 0.9277791005291006,
+        "hallucination_rate": 0.0,
+        "json_valid": 1.0,
+        "arith_consistent": 0.24,
+        "doc_em_ci95": [
+          0.07,
+          0.14
+        ]
+      },
+      "repair": {
+        "n": 300,
+        "doc_em": 0.18,
+        "em_vendor": 0.7066666666666667,
+        "em_invoice_number": 0.8533333333333334,
+        "em_date": 0.74,
+        "em_currency": 0.9533333333333334,
+        "em_subtotal": 0.82,
+        "em_tax": 0.8733333333333333,
+        "em_total": 0.8666666666666667,
+        "field_em_macro": 0.8304761904761904,
+        "item_f1_strict": 0.8015332197614992,
+        "item_f1_loose": 0.838160136286201,
+        "anls_vendor": 0.859013583407546,
+        "anls_invoice": 0.9277791005291006,
+        "hallucination_rate": 0.0,
+        "json_valid": 1.0,
+        "arith_consistent": 0.41,
+        "doc_em_ci95": [
+          0.14,
+          0.22666666666666666
+        ]
+      },
+      "latency_s": 0.003242990993331508,
       "n": 300
     }
   },
@@ -305,7 +455,7 @@
     "test_id_n00": {
       "raw": {
         "n": 500,
-        "doc_em": 0.628,
+        "doc_em": 0.992,
         "em_vendor": 1.0,
         "em_invoice_number": 1.0,
         "em_date": 1.0,
@@ -314,21 +464,21 @@
         "em_tax": 1.0,
         "em_total": 1.0,
         "field_em_macro": 1.0,
-        "item_f1_strict": 0.9162342475908081,
-        "item_f1_loose": 0.9187052137385716,
+        "item_f1_strict": 0.9990384615384614,
+        "item_f1_loose": 0.9990384615384614,
         "anls_vendor": 1.0,
         "anls_invoice": 1.0,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
-        "arith_consistent": 0.644,
+        "arith_consistent": 0.992,
         "doc_em_ci95": [
-          0.58795,
-          0.668
+          0.982,
+          1.0
         ]
       },
       "repair": {
         "n": 500,
-        "doc_em": 0.628,
+        "doc_em": 0.992,
         "em_vendor": 1.0,
         "em_invoice_number": 1.0,
         "em_date": 1.0,
@@ -337,25 +487,25 @@
         "em_tax": 1.0,
         "em_total": 1.0,
         "field_em_macro": 1.0,
-        "item_f1_strict": 0.9162342475908081,
-        "item_f1_loose": 0.9187052137385716,
+        "item_f1_strict": 0.9990384615384614,
+        "item_f1_loose": 0.9990384615384614,
         "anls_vendor": 1.0,
         "anls_invoice": 1.0,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
-        "arith_consistent": 0.644,
+        "arith_consistent": 0.992,
         "doc_em_ci95": [
-          0.58795,
-          0.668
+          0.982,
+          1.0
         ]
       },
-      "latency_s": 0.00033651368399972625,
+      "latency_s": 0.0003604353159967104,
       "n": 500
     },
     "test_id_n01": {
       "raw": {
         "n": 500,
-        "doc_em": 0.254,
+        "doc_em": 0.384,
         "em_vendor": 0.88,
         "em_invoice_number": 0.906,
         "em_date": 0.91,
@@ -364,48 +514,48 @@
         "em_tax": 0.934,
         "em_total": 0.902,
         "field_em_macro": 0.9111428571428571,
-        "item_f1_strict": 0.8342585249801745,
-        "item_f1_loose": 0.8617499339148823,
+        "item_f1_strict": 0.9183991683991686,
+        "item_f1_loose": 0.9433471933471934,
         "anls_vendor": 0.9916445636149197,
         "anls_invoice": 0.9468714285714286,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
-        "arith_consistent": 0.342,
+        "arith_consistent": 0.508,
         "doc_em_ci95": [
-          0.218,
-          0.292
+          0.34,
+          0.428
         ]
       },
       "repair": {
         "n": 500,
-        "doc_em": 0.316,
+        "doc_em": 0.476,
         "em_vendor": 0.88,
         "em_invoice_number": 0.906,
         "em_date": 0.91,
         "em_currency": 0.948,
-        "em_subtotal": 0.912,
-        "em_tax": 0.954,
-        "em_total": 0.938,
-        "field_em_macro": 0.921142857142857,
-        "item_f1_strict": 0.8480042294475285,
-        "item_f1_loose": 0.8696801480306636,
+        "em_subtotal": 0.926,
+        "em_tax": 0.95,
+        "em_total": 0.932,
+        "field_em_macro": 0.9217142857142858,
+        "item_f1_strict": 0.9428274428274428,
+        "item_f1_loose": 0.9558212058212058,
         "anls_vendor": 0.9916445636149197,
         "anls_invoice": 0.9468714285714286,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
-        "arith_consistent": 0.426,
+        "arith_consistent": 0.642,
         "doc_em_ci95": [
-          0.276,
-          0.354
+          0.43195,
+          0.52
         ]
       },
-      "latency_s": 0.00031833181400071453,
+      "latency_s": 0.00035959596799602875,
       "n": 500
     },
     "test_id_n02": {
       "raw": {
         "n": 500,
-        "doc_em": 0.096,
+        "doc_em": 0.138,
         "em_vendor": 0.808,
         "em_invoice_number": 0.838,
         "em_date": 0.868,
@@ -414,48 +564,48 @@
         "em_tax": 0.904,
         "em_total": 0.808,
         "field_em_macro": 0.8511428571428571,
-        "item_f1_strict": 0.7650834403080873,
-        "item_f1_loose": 0.8267008985879332,
+        "item_f1_strict": 0.8350805420608541,
+        "item_f1_loose": 0.8944004091025314,
         "anls_vendor": 0.9791553272321073,
         "anls_invoice": 0.9037476190476191,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
-        "arith_consistent": 0.178,
+        "arith_consistent": 0.25,
         "doc_em_ci95": [
-          0.07,
-          0.122
+          0.106,
+          0.17
         ]
       },
       "repair": {
         "n": 500,
-        "doc_em": 0.17,
+        "doc_em": 0.234,
         "em_vendor": 0.808,
         "em_invoice_number": 0.838,
         "em_date": 0.868,
         "em_currency": 0.904,
-        "em_subtotal": 0.852,
-        "em_tax": 0.932,
-        "em_total": 0.884,
-        "field_em_macro": 0.8694285714285714,
-        "item_f1_strict": 0.7887034659820282,
-        "item_f1_loose": 0.841591784338896,
+        "em_subtotal": 0.862,
+        "em_tax": 0.924,
+        "em_total": 0.88,
+        "field_em_macro": 0.8691428571428571,
+        "item_f1_strict": 0.8718997698798262,
+        "item_f1_loose": 0.9174124264893889,
         "anls_vendor": 0.9791553272321073,
         "anls_invoice": 0.9037476190476191,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
-        "arith_consistent": 0.28,
+        "arith_consistent": 0.404,
         "doc_em_ci95": [
-          0.136,
-          0.202
+          0.194,
+          0.272
         ]
       },
-      "latency_s": 0.00034543401200039627,
+      "latency_s": 0.00040626511999653306,
       "n": 500
     },
     "test_id_n05": {
       "raw": {
         "n": 500,
-        "doc_em": 0.004,
+        "doc_em": 0.01,
         "em_vendor": 0.566,
         "em_invoice_number": 0.562,
         "em_date": 0.642,
@@ -464,48 +614,48 @@
         "em_tax": 0.74,
         "em_total": 0.588,
         "field_em_macro": 0.6271428571428572,
-        "item_f1_strict": 0.5722635494155153,
-        "item_f1_loose": 0.696068012752391,
+        "item_f1_strict": 0.6337536892943386,
+        "item_f1_loose": 0.75825060370271,
         "anls_vendor": 0.9338785591257729,
         "anls_invoice": 0.7223960317460317,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
-        "arith_consistent": 0.052,
+        "arith_consistent": 0.066,
         "doc_em_ci95": [
-          0.0,
-          0.01
+          0.002,
+          0.02
         ]
       },
       "repair": {
         "n": 500,
-        "doc_em": 0.014,
+        "doc_em": 0.026,
         "em_vendor": 0.566,
         "em_invoice_number": 0.562,
         "em_date": 0.642,
         "em_currency": 0.746,
-        "em_subtotal": 0.556,
-        "em_tax": 0.782,
+        "em_subtotal": 0.566,
+        "em_tax": 0.774,
         "em_total": 0.674,
-        "field_em_macro": 0.6468571428571429,
-        "item_f1_strict": 0.5945802337938365,
-        "item_f1_loose": 0.7082890541976622,
+        "field_em_macro": 0.6471428571428571,
+        "item_f1_strict": 0.6659511671585726,
+        "item_f1_loose": 0.7732760933726858,
         "anls_vendor": 0.9338785591257729,
         "anls_invoice": 0.7223960317460317,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
-        "arith_consistent": 0.104,
+        "arith_consistent": 0.146,
         "doc_em_ci95": [
-          0.006,
-          0.026
+          0.014,
+          0.040049999999999954
         ]
       },
-      "latency_s": 0.0003748843540007556,
+      "latency_s": 0.0003707276219997766,
       "n": 500
     },
     "test_ood_lang_n02": {
       "raw": {
         "n": 300,
-        "doc_em": 0.05333333333333334,
+        "doc_em": 0.11,
         "em_vendor": 0.8033333333333333,
         "em_invoice_number": 0.7266666666666667,
         "em_date": 0.8633333333333333,
@@ -514,48 +664,48 @@
         "em_tax": 0.8666666666666667,
         "em_total": 0.8033333333333333,
         "field_em_macro": 0.8195238095238097,
-        "item_f1_strict": 0.7124463519313304,
-        "item_f1_loose": 0.7622317596566522,
+        "item_f1_strict": 0.8376489930127415,
+        "item_f1_loose": 0.8795725441841348,
         "anls_vendor": 0.9863328680550042,
         "anls_invoice": 0.827968253968254,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
-        "arith_consistent": 0.14666666666666667,
+        "arith_consistent": 0.26666666666666666,
         "doc_em_ci95": [
-          0.03,
-          0.08333333333333333
+          0.07666666666666666,
+          0.14666666666666667
         ]
       },
       "repair": {
         "n": 300,
-        "doc_em": 0.09666666666666666,
+        "doc_em": 0.21,
         "em_vendor": 0.8033333333333333,
         "em_invoice_number": 0.7266666666666667,
         "em_date": 0.8633333333333333,
         "em_currency": 0.9066666666666666,
-        "em_subtotal": 0.7766666666666666,
-        "em_tax": 0.9166666666666666,
-        "em_total": 0.8733333333333333,
-        "field_em_macro": 0.8380952380952381,
-        "item_f1_strict": 0.7304721030042919,
-        "item_f1_loose": 0.7699570815450644,
+        "em_subtotal": 0.7866666666666666,
+        "em_tax": 0.9066666666666666,
+        "em_total": 0.87,
+        "field_em_macro": 0.8376190476190476,
+        "item_f1_strict": 0.8688861487875053,
+        "item_f1_loose": 0.8951911220715166,
         "anls_vendor": 0.9863328680550042,
         "anls_invoice": 0.827968253968254,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
-        "arith_consistent": 0.22,
+        "arith_consistent": 0.43,
         "doc_em_ci95": [
-          0.06666666666666667,
-          0.13
+          0.16666666666666666,
+          0.25333333333333335
         ]
       },
-      "latency_s": 0.0003744855900004988,
+      "latency_s": 0.0003976813266679831,
       "n": 300
     },
     "test_ood_layout_n02": {
       "raw": {
         "n": 300,
-        "doc_em": 0.13666666666666666,
+        "doc_em": 0.15333333333333332,
         "em_vendor": 0.79,
         "em_invoice_number": 0.78,
         "em_date": 0.85,
@@ -564,42 +714,192 @@
         "em_tax": 0.85,
         "em_total": 0.8233333333333334,
         "field_em_macro": 0.8366666666666667,
-        "item_f1_strict": 0.7926879933527213,
-        "item_f1_loose": 0.8508516825924388,
+        "item_f1_strict": 0.8146883005977797,
+        "item_f1_loose": 0.874466268146883,
         "anls_vendor": 0.9850906010627373,
         "anls_invoice": 0.9045515873015874,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
-        "arith_consistent": 0.23666666666666666,
+        "arith_consistent": 0.27666666666666667,
         "doc_em_ci95": [
-          0.1,
-          0.1734166666666666
+          0.11333333333333333,
+          0.19333333333333333
         ]
       },
       "repair": {
         "n": 300,
-        "doc_em": 0.21666666666666667,
+        "doc_em": 0.24666666666666667,
         "em_vendor": 0.79,
         "em_invoice_number": 0.78,
         "em_date": 0.85,
         "em_currency": 0.9233333333333333,
-        "em_subtotal": 0.8733333333333333,
-        "em_tax": 0.9033333333333333,
-        "em_total": 0.8866666666666667,
-        "field_em_macro": 0.8580952380952381,
-        "item_f1_strict": 0.8167843788948899,
-        "item_f1_loose": 0.863315330286664,
+        "em_subtotal": 0.89,
+        "em_tax": 0.8866666666666667,
+        "em_total": 0.86,
+        "field_em_macro": 0.8542857142857143,
+        "item_f1_strict": 0.8471391972672929,
+        "item_f1_loose": 0.8898377455166524,
         "anls_vendor": 0.9850906010627373,
         "anls_invoice": 0.9045515873015874,
         "hallucination_rate": 0.0,
         "json_valid": 1.0,
-        "arith_consistent": 0.4066666666666667,
+        "arith_consistent": 0.5066666666666667,
         "doc_em_ci95": [
-          0.17,
-          0.2633333333333333
+          0.2,
+          0.2966666666666667
         ]
       },
-      "latency_s": 0.0003199550566668563,
+      "latency_s": 0.00034752553333570785,
+      "n": 300
+    },
+    "test_ood_rate_n02": {
+      "raw": {
+        "n": 300,
+        "doc_em": 0.09666666666666666,
+        "em_vendor": 0.8266666666666667,
+        "em_invoice_number": 0.8133333333333334,
+        "em_date": 0.83,
+        "em_currency": 0.9033333333333333,
+        "em_subtotal": 0.7466666666666667,
+        "em_tax": 0.8466666666666667,
+        "em_total": 0.81,
+        "field_em_macro": 0.8252380952380953,
+        "item_f1_strict": 0.8209825145711908,
+        "item_f1_loose": 0.877601998334721,
+        "anls_vendor": 0.9820078607466378,
+        "anls_invoice": 0.8916375661375662,
+        "hallucination_rate": 0.0,
+        "json_valid": 1.0,
+        "arith_consistent": 0.22,
+        "doc_em_ci95": [
+          0.06333333333333334,
+          0.13
+        ]
+      },
+      "repair": {
+        "n": 300,
+        "doc_em": 0.18666666666666668,
+        "em_vendor": 0.8266666666666667,
+        "em_invoice_number": 0.8133333333333334,
+        "em_date": 0.83,
+        "em_currency": 0.9033333333333333,
+        "em_subtotal": 0.7866666666666666,
+        "em_tax": 0.8733333333333333,
+        "em_total": 0.84,
+        "field_em_macro": 0.839047619047619,
+        "item_f1_strict": 0.8534554537885095,
+        "item_f1_loose": 0.8984179850124896,
+        "anls_vendor": 0.9820078607466378,
+        "anls_invoice": 0.8916375661375662,
+        "hallucination_rate": 0.0,
+        "json_valid": 1.0,
+        "arith_consistent": 0.39666666666666667,
+        "doc_em_ci95": [
+          0.14666666666666667,
+          0.23333333333333334
+        ]
+      },
+      "latency_s": 0.00037289030666367277,
+      "n": 300
+    },
+    "test_ood_rounding_n02": {
+      "raw": {
+        "n": 300,
+        "doc_em": 0.11333333333333333,
+        "em_vendor": 0.8033333333333333,
+        "em_invoice_number": 0.8233333333333334,
+        "em_date": 0.8366666666666667,
+        "em_currency": 0.8633333333333333,
+        "em_subtotal": 0.8166666666666667,
+        "em_tax": 0.8766666666666667,
+        "em_total": 0.7666666666666667,
+        "field_em_macro": 0.8266666666666668,
+        "item_f1_strict": 0.8251807741386644,
+        "item_f1_loose": 0.8949383241173968,
+        "anls_vendor": 0.9798312418289199,
+        "anls_invoice": 0.9087407407407407,
+        "hallucination_rate": 0.0,
+        "json_valid": 1.0,
+        "arith_consistent": 0.11333333333333333,
+        "doc_em_ci95": [
+          0.08,
+          0.15
+        ]
+      },
+      "repair": {
+        "n": 300,
+        "doc_em": 0.11,
+        "em_vendor": 0.8033333333333333,
+        "em_invoice_number": 0.8233333333333334,
+        "em_date": 0.8366666666666667,
+        "em_currency": 0.8633333333333333,
+        "em_subtotal": 0.8366666666666667,
+        "em_tax": 0.9,
+        "em_total": 0.6433333333333333,
+        "field_em_macro": 0.8152380952380953,
+        "item_f1_strict": 0.8600595491280306,
+        "item_f1_loose": 0.9094002552105487,
+        "anls_vendor": 0.9798312418289199,
+        "anls_invoice": 0.9087407407407407,
+        "hallucination_rate": 0.0,
+        "json_valid": 1.0,
+        "arith_consistent": 0.36,
+        "doc_em_ci95": [
+          0.08,
+          0.1434166666666666
+        ]
+      },
+      "latency_s": 0.0004084595200007849,
+      "n": 300
+    },
+    "test_struct_n02": {
+      "raw": {
+        "n": 300,
+        "doc_em": 0.043333333333333335,
+        "em_vendor": 0.6466666666666666,
+        "em_invoice_number": 0.79,
+        "em_date": 0.7466666666666667,
+        "em_currency": 0.7866666666666666,
+        "em_subtotal": 0.73,
+        "em_tax": 0.6966666666666667,
+        "em_total": 0.6566666666666666,
+        "field_em_macro": 0.7219047619047618,
+        "item_f1_strict": 0.7215411558669003,
+        "item_f1_loose": 0.7732049036777583,
+        "anls_vendor": 0.8060601070613037,
+        "anls_invoice": 0.8557089947089946,
+        "hallucination_rate": 0.0,
+        "json_valid": 1.0,
+        "arith_consistent": 0.16,
+        "doc_em_ci95": [
+          0.023333333333333334,
+          0.07
+        ]
+      },
+      "repair": {
+        "n": 300,
+        "doc_em": 0.09333333333333334,
+        "em_vendor": 0.6466666666666666,
+        "em_invoice_number": 0.79,
+        "em_date": 0.7466666666666667,
+        "em_currency": 0.7866666666666666,
+        "em_subtotal": 0.7466666666666667,
+        "em_tax": 0.73,
+        "em_total": 0.7166666666666667,
+        "field_em_macro": 0.7376190476190476,
+        "item_f1_strict": 0.7434325744308231,
+        "item_f1_loose": 0.7845884413309983,
+        "anls_vendor": 0.8060601070613037,
+        "anls_invoice": 0.8557089947089946,
+        "hallucination_rate": 0.0,
+        "json_valid": 1.0,
+        "arith_consistent": 0.2633333333333333,
+        "doc_em_ci95": [
+          0.06333333333333334,
+          0.12666666666666668
+        ]
+      },
+      "latency_s": 0.0003738486500022494,
       "n": 300
     }
   },
@@ -651,7 +951,7 @@
           0.668
         ]
       },
-      "latency_s": 0.0003233081060004679,
+      "latency_s": 0.00031597253600284603,
       "n": 500
     },
     "test_id_n01": {
@@ -680,15 +980,15 @@
       },
       "repair": {
         "n": 500,
-        "doc_em": 0.316,
+        "doc_em": 0.312,
         "em_vendor": 0.88,
         "em_invoice_number": 0.906,
         "em_date": 0.91,
         "em_currency": 0.948,
         "em_subtotal": 0.912,
-        "em_tax": 0.954,
-        "em_total": 0.938,
-        "field_em_macro": 0.921142857142857,
+        "em_tax": 0.95,
+        "em_total": 0.934,
+        "field_em_macro": 0.92,
         "item_f1_strict": 0.8480042294475285,
         "item_f1_loose": 0.8696801480306636,
         "anls_vendor": 0.9916445636149197,
@@ -697,11 +997,11 @@
         "json_valid": 1.0,
         "arith_consistent": 0.426,
         "doc_em_ci95": [
-          0.276,
-          0.354
+          0.272,
+          0.35
         ]
       },
-      "latency_s": 0.00030608315400030504,
+      "latency_s": 0.0003193035879921808,
       "n": 500
     },
     "test_id_n02": {
@@ -730,15 +1030,15 @@
       },
       "repair": {
         "n": 500,
-        "doc_em": 0.17,
+        "doc_em": 0.168,
         "em_vendor": 0.808,
         "em_invoice_number": 0.838,
         "em_date": 0.868,
         "em_currency": 0.904,
         "em_subtotal": 0.852,
-        "em_tax": 0.932,
-        "em_total": 0.884,
-        "field_em_macro": 0.8694285714285714,
+        "em_tax": 0.924,
+        "em_total": 0.876,
+        "field_em_macro": 0.8671428571428572,
         "item_f1_strict": 0.7887034659820282,
         "item_f1_loose": 0.841591784338896,
         "anls_vendor": 0.9791553272321073,
@@ -751,7 +1051,7 @@
           0.202
         ]
       },
-      "latency_s": 0.00031773334800027443,
+      "latency_s": 0.0003500381640005799,
       "n": 500
     },
     "test_id_n05": {
@@ -786,9 +1086,9 @@
         "em_date": 0.642,
         "em_currency": 0.746,
         "em_subtotal": 0.554,
-        "em_tax": 0.782,
-        "em_total": 0.672,
-        "field_em_macro": 0.6462857142857142,
+        "em_tax": 0.774,
+        "em_total": 0.664,
+        "field_em_macro": 0.644,
         "item_f1_strict": 0.5940488841657809,
         "item_f1_loose": 0.7077577045696067,
         "anls_vendor": 0.9338785591257729,
@@ -801,7 +1101,7 @@
           0.026
         ]
       },
-      "latency_s": 0.0003547901899991075,
+      "latency_s": 0.0003047289680025642,
       "n": 500
     },
     "test_ood_lang_n02": {
@@ -851,7 +1151,7 @@
           0.0
         ]
       },
-      "latency_s": 0.0003577717733333922,
+      "latency_s": 0.0003351089833313381,
       "n": 300
     },
     "test_ood_layout_n02": {
@@ -901,7 +1201,157 @@
           0.0
         ]
       },
-      "latency_s": 0.0003009327000004684,
+      "latency_s": 0.00033045751999755645,
+      "n": 300
+    },
+    "test_ood_rate_n02": {
+      "raw": {
+        "n": 300,
+        "doc_em": 0.06333333333333334,
+        "em_vendor": 0.8266666666666667,
+        "em_invoice_number": 0.8133333333333334,
+        "em_date": 0.83,
+        "em_currency": 0.9033333333333333,
+        "em_subtotal": 0.7466666666666667,
+        "em_tax": 0.8466666666666667,
+        "em_total": 0.81,
+        "field_em_macro": 0.8252380952380953,
+        "item_f1_strict": 0.7425451490970182,
+        "item_f1_loose": 0.7996640067198657,
+        "anls_vendor": 0.9820078607466378,
+        "anls_invoice": 0.8916375661375662,
+        "hallucination_rate": 0.0,
+        "json_valid": 1.0,
+        "arith_consistent": 0.15333333333333332,
+        "doc_em_ci95": [
+          0.03666666666666667,
+          0.09
+        ]
+      },
+      "repair": {
+        "n": 300,
+        "doc_em": 0.13,
+        "em_vendor": 0.8266666666666667,
+        "em_invoice_number": 0.8133333333333334,
+        "em_date": 0.83,
+        "em_currency": 0.9033333333333333,
+        "em_subtotal": 0.7833333333333333,
+        "em_tax": 0.8733333333333333,
+        "em_total": 0.8433333333333334,
+        "field_em_macro": 0.8390476190476192,
+        "item_f1_strict": 0.7652246955060898,
+        "item_f1_loose": 0.8131037379252414,
+        "anls_vendor": 0.9820078607466378,
+        "anls_invoice": 0.8916375661375662,
+        "hallucination_rate": 0.0,
+        "json_valid": 1.0,
+        "arith_consistent": 0.2866666666666667,
+        "doc_em_ci95": [
+          0.09333333333333334,
+          0.17
+        ]
+      },
+      "latency_s": 0.0003156771300048907,
+      "n": 300
+    },
+    "test_ood_rounding_n02": {
+      "raw": {
+        "n": 300,
+        "doc_em": 0.07666666666666666,
+        "em_vendor": 0.8033333333333333,
+        "em_invoice_number": 0.8233333333333334,
+        "em_date": 0.8366666666666667,
+        "em_currency": 0.8633333333333333,
+        "em_subtotal": 0.8166666666666667,
+        "em_tax": 0.8766666666666667,
+        "em_total": 0.7666666666666667,
+        "field_em_macro": 0.8266666666666668,
+        "item_f1_strict": 0.7320490367775832,
+        "item_f1_loose": 0.8056042031523643,
+        "anls_vendor": 0.9798312418289199,
+        "anls_invoice": 0.9087407407407407,
+        "hallucination_rate": 0.0,
+        "json_valid": 1.0,
+        "arith_consistent": 0.06666666666666667,
+        "doc_em_ci95": [
+          0.04666666666666667,
+          0.10666666666666667
+        ]
+      },
+      "repair": {
+        "n": 300,
+        "doc_em": 0.06,
+        "em_vendor": 0.8033333333333333,
+        "em_invoice_number": 0.8233333333333334,
+        "em_date": 0.8366666666666667,
+        "em_currency": 0.8633333333333333,
+        "em_subtotal": 0.8266666666666667,
+        "em_tax": 0.9,
+        "em_total": 0.68,
+        "field_em_macro": 0.819047619047619,
+        "item_f1_strict": 0.7556917688266199,
+        "item_f1_loose": 0.8152364273204904,
+        "anls_vendor": 0.9798312418289199,
+        "anls_invoice": 0.9087407407407407,
+        "hallucination_rate": 0.0,
+        "json_valid": 1.0,
+        "arith_consistent": 0.25,
+        "doc_em_ci95": [
+          0.03666666666666667,
+          0.08666666666666667
+        ]
+      },
+      "latency_s": 0.000357286926676655,
+      "n": 300
+    },
+    "test_struct_n02": {
+      "raw": {
+        "n": 300,
+        "doc_em": 0.023333333333333334,
+        "em_vendor": 0.6466666666666666,
+        "em_invoice_number": 0.79,
+        "em_date": 0.7566666666666667,
+        "em_currency": 0.7866666666666666,
+        "em_subtotal": 0.73,
+        "em_tax": 0.6966666666666667,
+        "em_total": 0.6566666666666666,
+        "field_em_macro": 0.7233333333333333,
+        "item_f1_strict": 0.6525759577278732,
+        "item_f1_loose": 0.7062967855570232,
+        "anls_vendor": 0.8060601070613037,
+        "anls_invoice": 0.8557089947089946,
+        "hallucination_rate": 0.0,
+        "json_valid": 1.0,
+        "arith_consistent": 0.11333333333333333,
+        "doc_em_ci95": [
+          0.01,
+          0.043333333333333335
+        ]
+      },
+      "repair": {
+        "n": 300,
+        "doc_em": 0.05,
+        "em_vendor": 0.6466666666666666,
+        "em_invoice_number": 0.79,
+        "em_date": 0.7566666666666667,
+        "em_currency": 0.7866666666666666,
+        "em_subtotal": 0.74,
+        "em_tax": 0.73,
+        "em_total": 0.7166666666666667,
+        "field_em_macro": 0.738095238095238,
+        "item_f1_strict": 0.6693086745926904,
+        "item_f1_loose": 0.7159841479524438,
+        "anls_vendor": 0.8060601070613037,
+        "anls_invoice": 0.8557089947089946,
+        "hallucination_rate": 0.0,
+        "json_valid": 1.0,
+        "arith_consistent": 0.17666666666666667,
+        "doc_em_ci95": [
+          0.02666666666666667,
+          0.07666666666666666
+        ]
+      },
+      "latency_s": 0.0003334494700053862,
       "n": 300
     }
   }

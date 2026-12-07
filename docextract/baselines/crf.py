@@ -75,7 +75,7 @@ class CRFExtractor:
         labels = self.crf.predict_single(feats)
         marg = self.crf.predict_marginals_single(feats)
         conf = [m[lab] for m, lab in zip(marg, labels)]
-        return assemble(lines, index, labels, conf)
+        return assemble(lines, index, labels, conf, marg)
 
 
 def _groups(lines, index, labels, conf, field):
@@ -92,7 +92,33 @@ def _groups(lines, index, labels, conf, field):
     return groups
 
 
-def assemble(lines, index, labels, conf):
+from ..schema import NULLABLE  # noqa: E402
+
+NULLABLE_MIN_MARGINAL = 0.2  # fallback only fires for legitimately-absent fields if the CRF is at least this sure
+
+
+def _fallback_group(lines, index, marg, field, parse):
+    """Viterbi tagged no token as `field`: take the token with the highest marginal for it (that parses), extended to
+    neighbours on the same line whose marginal is >= 30% of the best. Returns (text, mean marginal) or None."""
+    best = None
+    for k, ((li, ti), m) in enumerate(zip(index, marg)):
+        p = m.get(field, 0.0)
+        if (best is None or p > best[0]) and parse(lines[li][ti]) is not None:
+            best = (p, k)
+    if best is None:
+        return None
+    p0, k0 = best
+    li = index[k0][0]
+    lo = hi = k0
+    while lo - 1 >= 0 and index[lo - 1][0] == li and marg[lo - 1].get(field, 0.0) >= 0.3 * p0:
+        lo -= 1
+    while hi + 1 < len(index) and index[hi + 1][0] == li and marg[hi + 1].get(field, 0.0) >= 0.3 * p0:
+        hi += 1
+    toks = [lines[index[k][0]][index[k][1]] for k in range(lo, hi + 1)]
+    return " ".join(toks), sum(marg[k].get(field, 0.0) for k in range(lo, hi + 1)) / (hi - lo + 1), p0
+
+
+def assemble(lines, index, labels, conf, marg=None):
     out = {"vendor": None, "invoice_number": None, "date": None, "currency": None, "subtotal": None,
            "tax": None, "total": None, "items": []}
     confs = []
@@ -102,6 +128,10 @@ def assemble(lines, index, labels, conf):
     for f, parse in parsers.items():
         gs = _groups(lines, index, labels, conf, f)
         if not gs:
+            fb = _fallback_group(lines, index, marg, f, parse) if marg is not None else None
+            if fb and (f not in NULLABLE or fb[2] >= NULLABLE_MIN_MARGINAL):
+                out[f] = parse(fb[0])
+                confs.append(fb[1])
             continue
         g = max(gs, key=lambda g: sum(g["conf"]) / len(g["conf"]))
         out[f] = parse(" ".join(g["toks"]))

@@ -17,7 +17,8 @@ from .schema import coerce
 from .synth import build_all, load
 from .validate import checks, repair
 
-TEST_SETS = ["test_id_n00", "test_id_n01", "test_id_n02", "test_id_n05", "test_ood_layout_n02", "test_ood_lang_n02"]
+TEST_SETS = ["test_id_n00", "test_id_n01", "test_id_n02", "test_id_n05", "test_ood_layout_n02", "test_ood_lang_n02",
+             "test_ood_rate_n02", "test_ood_rounding_n02", "test_struct_n02"]
 
 
 def write_preds(path: Path, recs):

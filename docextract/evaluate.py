@@ -20,7 +20,7 @@ def score(preds: dict, gold_docs: list, use_repair=False):
         rec = preds.get(d["id"])
         p = coerce(rec["pred"]) if rec and rec.get("pred") is not None else None
         if use_repair:
-            p, _ = repair(p)
+            p, _ = (use_repair if callable(use_repair) else repair)(p)
         rows.append(eval_doc(p, d["gold"]))
     return rows
 

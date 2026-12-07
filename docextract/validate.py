@@ -11,7 +11,9 @@ import copy
 from .normalize import KNOWN_CURRENCIES
 from .schema import EQ_TOL
 
-STD_RATES = [0, 5, 7, 10, 19, 20, 21]
+# The VAT-rate prior is an explicit, optional argument. `repair()` uses no rate prior by default;
+# `fit_rate_prior()` learns one from training gold, and the report ablates {no prior, train-fitted prior}
+# on in-distribution AND unseen-rate test sets.
 
 
 def _eq(a, b) -> bool:
@@ -46,15 +48,30 @@ def checks(p: dict) -> dict:
     return {"detail": res, "score": score, "consistent": bool(res) and all(res.values())}
 
 
-def _plausible_rate(tax, sub) -> bool:
-    if tax is None or not sub:
+def fit_rate_prior(gold_docs) -> list[float]:
+    """Distinct VAT rates (rounded to 0.5%) observed in training gold. A *learned* prior, never a constant."""
+    rates = set()
+    for d in gold_docs:
+        g = d["gold"] if "gold" in d else d
+        if g.get("subtotal") and g.get("tax") is not None:
+            rates.add(round(200.0 * g["tax"] / g["subtotal"]) / 2.0)
+    return sorted(rates)
+
+
+def _plausible_rate(tax, sub, rates) -> bool:
+    if not rates or tax is None or not sub:
         return False
     r = 100.0 * tax / sub
-    return any(abs(r - s) < 0.6 for s in STD_RATES)
+    return any(abs(r - s) < 0.6 for s in rates)
 
 
-def repair(pred: dict | None):
-    """Return (repaired_pred, actions). Never invents text fields; only numeric fields."""
+def repair(pred: dict | None, rates=None, rounding_tol: float = 0.0):
+    """Return (repaired_pred, actions). Never invents text fields; only numeric fields.
+
+    rates         optional VAT-rate prior (e.g. fit_rate_prior(train)); None = no prior (default).
+    rounding_tol  totals within this absolute distance of subtotal+tax are left alone (cash rounding on real
+                  receipts, e.g. 0.05 steps). 0.0 = strict arithmetic (default); see the report ablation.
+    """
     if pred is None:
         return None, []
     p = copy.deepcopy(pred)
@@ -106,12 +123,12 @@ def repair(pred: dict | None):
         pass  # receipt without subtotal line, already consistent: leave null (gold is null)
     # 4) inconsistent totals
     sub, tax, tot = p.get("subtotal"), p.get("tax"), p.get("total")
-    if None not in (sub, tax, tot) and not _eq(round(sub + tax, 3), tot):
+    if None not in (sub, tax, tot) and abs(round(sub + tax, 3) - tot) > max(EQ_TOL, rounding_tol):
         items_ok = s is not None and _eq(s, sub)
-        if items_ok:  # subtotal trusted -> decide between tax and total using rate plausibility
-            if _plausible_rate(tax, sub):
+        if items_ok:  # subtotal trusted -> decide between tax and total (rate prior if given, else keep tax)
+            if _plausible_rate(tax, sub, rates):
                 p["total"] = round(sub + tax, 3); acts.append("total:recompute")
-            elif _plausible_rate(tot - sub, sub):
+            elif _plausible_rate(tot - sub, sub, rates):
                 p["tax"] = round(tot - sub, 3); acts.append("tax:recompute")
             else:
                 p["total"] = round(sub + tax, 3); acts.append("total:recompute_default")
